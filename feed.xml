@@ -2,13 +2,52 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://nickivance.com/feed.xml</id>
   <title>Nicki Vance: Writings and Things I've Made</title>
-  <updated>2026-10-22T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <link rel="self" href="https://nickivance.com/feed.xml" type="application/atom+xml"/>
   <link rel="alternate" href="https://nickivance.com/" type="text/html"/>
   <author>
     <name>Nicki Vance</name>
     <uri>https://nickivance.com/</uri>
   </author>
+  <entry>
+    <id>https://nickivance.com/ferrytron/#ferrytron-3</id>
+    <title>003 — 2026.12.28 — 2D isometric game view</title>
+    <published>2026-12-28T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <link rel="alternate" href="https://nickivance.com/ferrytron/#ferrytron-3" type="text/html"/>
+    <content type="html">&lt;p&gt;I’m loving the 2D isometric view of the game. A few of the awful flickery bugs have been fixed. The reputation system has been added as well as a Ride Along option on each ferry. :)&lt;/p&gt;
+
+&lt;p&gt;The game is still a separate file so you can &lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/003_20261228/dist/game.html"&gt;jump into the game here&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=PrbHEVwG1Go"&gt;Watch devlog video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/003_20261228/dist/index.html"&gt;Play the game&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/003_20261228/build.zip"&gt;Download game (ZIP)&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://nickivance.com/ferrytron/#ferrytron-2</id>
+    <title>002 — 2026.12.26 — Add ferry manager gameplay</title>
+    <published>2026-12-26T00:00:00Z</published>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <link rel="alternate" href="https://nickivance.com/ferrytron/#ferrytron-2" type="text/html"/>
+    <content type="html">&lt;p&gt;In addition to the prototype at index.html, there is now a manager game at &lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/002_20261226/dist/game.html"&gt;game.html&lt;/a&gt;. It has a map view for creating lines. There are also mini ferry driving games – I’m absolutely delighted by the orca pod.&lt;/p&gt;
+
+&lt;p&gt;There is some terribly annoying flickering when a terminal or line card is visible but that will be easy to fix.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=phNkXgRYpxI"&gt;Watch devlog video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/002_20261226/dist/index.html"&gt;Play the game&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/002_20261226/build.zip"&gt;Download game (ZIP)&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
+    <id>https://nickivance.com/ferrytron/#ferrytron-1</id>
+    <title>001 — 2026.12.25 — One shot ferry game prototypes</title>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-25T00:00:00Z</updated>
+    <link rel="alternate" href="https://nickivance.com/ferrytron/#ferrytron-1" type="text/html"/>
+    <content type="html">&lt;p&gt;My partner and I talked through a prompt before we went to bed and gave it to Opus 5.6 to work on overnight. Within a couple hours (we checked the next day), it came up with an incredible set of prototypes to explore. I was amazed and thrilled. The little ferries are so cute!!! This immediately sucked me in and got me excited to keep working on it.&lt;/p&gt;
+
+&lt;p&gt;The &lt;code&gt;index.html&lt;/code&gt; has a guide with inputs for notes to gather feedback and help me explore the different variations: 2D, 3D, camera angles and styles, visual styles, etc.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=WGvm0iCUw1w"&gt;Watch devlog video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/001_20261225/dist/index.html"&gt;Play the game&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/001_20261225/build.zip"&gt;Download game (ZIP)&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <id>https://nickivance.com/writing/20261022_how_i_use_ai/</id>
     <title>How I use AI</title>
@@ -270,6 +309,16 @@
 </content>
   </entry>
   <entry>
+    <id>https://nickivance.com/made/#20260916_reversible_vest</id>
+    <title>Reversible Vest</title>
+    <published>2026-09-16T00:00:00Z</published>
+    <updated>2026-09-16T00:00:00Z</updated>
+    <link rel="alternate" href="https://nickivance.com/writing/20260916_sewing_vest/index.html" type="text/html"/>
+    <content type="html">&lt;p&gt;&lt;img src="https://nickivance.com/writing/20260916_sewing_vest/IMG_6057.jpg" alt="Reversible Vest"&gt;&lt;/p&gt;
+&lt;p&gt;A quilted grey knit on one side, black denim on the other, finished with mint green bias binding.&lt;/p&gt;
+</content>
+  </entry>
+  <entry>
     <id>https://nickivance.com/made/#20260908_ceramic_boats_and_house</id>
     <title>Ceramic boats and house</title>
     <published>2026-09-08T00:00:00Z</published>
@@ -307,11 +356,11 @@
 
 &lt;p&gt;I was motivated to build this app after testing out the realtime chat functionality of ChatGPT to practice my Dutch. I love the flow of being able to talk while I was walking, not needing to look at a screen.&lt;/p&gt;
 
-&lt;p&gt;The ChatGPT realtime models sit behind a streaming connection that 
-+ buffers audio, 
-+ detects “turns” or breaks in the conversation where the speaker pauses to indicate a reply is expected, 
-+ translates audio to text, 
-+ writes a response 
+&lt;p&gt;The ChatGPT realtime models sit behind a streaming connection that
++ buffers audio,
++ detects “turns” or breaks in the conversation where the speaker pauses to indicate a reply is expected,
++ translates audio to text,
++ writes a response
 + which is then converted text-to-speech so that I can hear the audio response.&lt;/p&gt;
 
 &lt;p&gt;It’s amazing that this can happen fast enough to feel relatively natural. In English, at least.&lt;/p&gt;
