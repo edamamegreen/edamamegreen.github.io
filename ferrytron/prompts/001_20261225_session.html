@@ -249,59 +249,15 @@ The main focus is to explore an idea in detail so that an implementation plan ca
 
 <p>Say “go” whenever you’re ready. If you’ve already left, that’s fine: <strong>once the research reports are in, I’ll start building with the choices above</strong>, using open models only and openly licensed photos.</p>
 
-<h2 id="user-5">User</h2>
-
-<p>I have an m4 pro mac mini and you’re on a virtualized linux VM within there. not sure if it’s possible to share the GPU with you, but I could host something with llama.cpp and give you network access. Could also install another thing if you’d like</p>
-
 <h2 id="assistant-5">Assistant</h2>
 
-<p>A Mac-hosted server is a good fit. I’ll check how this VM reaches the Mac and that the download links work, so I can give you exact commands.</p>
+<p>Understood: the GPU work is parked, I’ll make the art in code, and the survey will be its own HTML file. That settles the last open question, so I’m starting now.</p>
 
-<p><strong>The VM can’t use the Mac’s GPU directly:</strong> it has no GPU device here. Sharing one with a Linux VM is possible in some setups but fiddly, so running a server on the Mac is better.</p>
-
-<p><strong>Please install ComfyUI rather than llama.cpp.</strong> llama.cpp runs language models, while ComfyUI runs image models and has an API I can script from here. On the Mac, in Terminal (needs <code>git</code> and <code>uv</code>):</p>
-
-<p>```sh
-git clone https://github.com/comfyanonymous/ComfyUI ~/ComfyUI
-cd ~/ComfyUI
-uv venv –python 3.12
-uv pip install torch torchvision torchaudio -r requirements.txt</p>
-
-<p>curl -L -o models/checkpoints/sd_xl_base_1.0.safetensors \
-  https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors
-curl -L -o models/loras/pixel-art-xl.safetensors \
-  https://huggingface.co/nerijs/pixel-art-xl/resolve/main/pixel-art-xl.safetensors</p>
-
-<p>caffeinate -i uv run –no-project python main.py –port 8188
-```</p>
-
-<ul>
-  <li><strong>Download size:</strong> the two model files total about 7.1 GB. They’re a general image model and a pixel art add-on. Both are open-weight with some use restrictions, and neither needs an account.</li>
-  <li><strong>Network access:</strong> this VM’s network looks like Lima, which normally lets me reach the Mac’s local-only ports at <code>192.168.5.2</code>. If so, you don’t need to expose ComfyUI to your network. I’ll test it once it’s running.</li>
-  <li><strong>While you’re away:</strong> leave that Terminal window open. <code>caffeinate</code> stops the Mac from sleeping while the server runs.</li>
-</ul>
-
-<p>This setup covers photo to pixel art. Photo to 3D is less certain because many of those models are built for NVIDIA cards, so I’ll wait for the research report before suggesting one. <strong>The game itself doesn’t depend on any of this:</strong> I’ll model the ferry and terminals in code, and AI assets can replace them later.</p>
-
-<p><strong>18. How much memory does the Mac have in total?</strong> This VM already has about 31 GB of it, so what’s left decides which models will fit.</p>
-
-<p>Tell me when the server is up and I’ll test the connection before you go. If you don’t get to it, say “go” and I’ll build the pipeline with the non-AI method working and the ComfyUI step ready to connect.</p>
-
-<h2 id="user-6">User</h2>
-
-<p>you have host only access. see the vibe sibling directory for info about your setup. Let’s table the GPU stuff for now, you generate the art and write a separate html file I can review for a survey of local models I can run, hosted ones I can pay for, and blog posts and other resources to understand my options in this space.</p>
-
-<h2 id="assistant-6">Assistant</h2>
-
-<p>Understood: the GPU work is parked, I’ll make the art in code, and the survey will be its own HTML file. That settles the last open question, so I’m starting now. First I’ll read the <code>vibe</code> setup and check the project template.</p>
-
-<p>Next come the architecture doc, which sets file ownership, and the build and screenshot tools. Agents need the screenshots to check their own art.</p>
+<p>First comes the architecture doc, which sets file ownership, and the build and screenshot tools. Agents need the screenshots to check their own art.</p>
 
 <p>The tooling works, including WebGL screenshots. I’m sending out the first wave of five independent builds.</p>
 
 <p>This report backs modelling the ferry in code. It also turned up <code>trellis.cpp</code>, which may run on your Mac. I’ll have it saved for the survey as well.</p>
-
-<p>Memory has recovered to 19 GB available. <code>/tmp</code> is 92% full of files from your other work, so I’m leaving those alone and watching the remaining 1.3 GB.</p>
 
 <p><strong>Running now:</strong>
 - Simulation and drive mode
@@ -382,11 +338,11 @@ curl -L -o models/loras/pixel-art-xl.safetensors \
 
 <p>Drive mode is now being written too. Four agents are still working: simulation and drive mode, terminals and city, and the two renderers. Once they finish, I’ll connect everything and test it as one app.</p>
 
-<h2 id="user-7">User</h2>
+<h2 id="user-5">User</h2>
 
 <p>we were interrupted, please continue. also make sure we weren’t the cause of running out of memory or something.</p>
 
-<h2 id="assistant-7">Assistant</h2>
+<h2 id="assistant-6">Assistant</h2>
 
 <p>I’ll check what caused the interruption first, then see which agents survived it.</p>
 

@@ -128,28 +128,6 @@ Index
 
 <p><code>helm</code>, <code>network</code> and <code>region</code> are still running. The panels, map additions and ride along wait for those three.</p>
 
-<h2 id="user-1">User</h2>
-
-<p>Please limit your work to just two CPU cores across yourself and your agents.</p>
-
-<h2 id="assistant-1">Assistant</h2>
-
-<p>I’ll find out what’s running and where it runs, so I can enforce the limit instead of only asking the agents to respect it.</p>
-
-<p>That fits well: the other project is pinned to cores 0–5, so ours can have 6 and 7. I’ll pin everything running in the ferrytron directories, using a small service that also catches new processes.</p>
-
-<p>Our work is now held to two CPU cores, 6 and 7. That covers every command my agents and I run in the ferrytron folders: builds, tests, screenshots and the headless browsers. I checked after switching it on, and all 213 threads running there were on those two cores.</p>
-
-<ul>
-  <li><strong>How it works:</strong> a small background service, <code>ferrytron-pin</code>, checks once a second and moves any new ferrytron process onto those cores. It isn’t part of the repo.</li>
-  <li><strong>Small gaps:</strong> a new command can use another core for up to about a second before it’s caught. The agents’ own chat processes aren’t pinned, but they were each using under 1% of a core.</li>
-  <li><strong>Other work:</strong> the <code>placer-lab</code> jobs were already limited to cores 0–5, so the two no longer compete. I didn’t touch them.</li>
-</ul>
-
-<p>I told the three running agents about the limit: run one heavy job at a time, skip unnecessary runs, and allow longer timeouts. Tests and screenshots will take longer, and I’ll treat any speed measurements taken from here on with caution.</p>
-
-<p><code>helm</code>, <code>network</code> and <code>region</code> are still running. To lift the limit, run <code>systemctl --user stop ferrytron-pin</code>. New processes will then use all cores, but anything already running stays on two until it finishes.</p>
-
 <p><code>helm</code> is finished. It left two gaps: nobody had built the merged code or played a mission through the real game. I’ll review the diff and do both before merging.</p>
 
 <p>The new mission controls are merged to <code>main</code> and ready to try in <code>dist/game.html</code>. All 122 tests passed on this code. I also played a sailboat race through the real game: a two-star finish paid $3,960, the expected 60% of the $6,600 on offer.</p>
@@ -217,11 +195,11 @@ Index
 
 <p>Once these three are in, I’ll do a final review of the whole game and tune the money so that rising costs still matter.</p>
 
-<h2 id="user-2">User</h2>
+<h2 id="user-1">User</h2>
 
 <p>Set a timer subagent to wake you every 30m so you can check in on your subagents and make sure they’re not stuck. Provide a brief summary every time you do so.</p>
 
-<h2 id="assistant-2">Assistant</h2>
+<h2 id="assistant-1">Assistant</h2>
 
 <p>The timer is set. It will wake me in 30 minutes; each time I’ll check the agents, give you a short summary and restart it.</p>
 
