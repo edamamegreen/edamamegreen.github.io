@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>Document</title><style>:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }body { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #222; background: whitesmoke; }h1, h2, h3 { line-height: 1.2; margin-top: 2rem; }h1 { margin-top: 0; }code { background: #eee9df; padding: .1em .3em; border-radius: .2em; }li { margin: .35rem 0; }</style></head><body><main>
+<ul>
+  <li>Session: <code>01a2b22c-cb45-7336-bc23-de8ca6e9a387</code></li>
+  <li>Folder: <code>/root/incubator/ferrytron</code></li>
+  <li>Created: 2026-12-26T11:46:49.798Z</li>
+</ul>
+
+<h2 id="user">User</h2>
+
+<p>Use subagents to address the following feedback, committing as work is completed.</p>
+
+<p>Game
++ Bug: The ferry line info card is flickering like its position is moving.
++ I like seeing the sailboats racing and how their sails pixelate as they change direction.
++ Lets make stars for a mission affect how much money you earn.
++ For the driving missions, please use the control view from the first prototype, it was helpful to see the slider for the power. Add to that a marker for the engines off position. It would also be fun to have an overhead outline of the ferry that indicates which engines are thrusting so you can see the side thrusters working when you turn.
++ I don’t care about optimizing this for phones right now, we’re just on desktop.
++ I didnt see controls for switching between 3D and 2D during the mission.
++ All the routes should end at the center point of the terminal indicator.
++ Ooh I like the “your offices were made for 8 ferries” rising costs
++ aw the whale pod was amazing!! The trust of the pod measure was great. Its really cute when they come closer.
++ I think I’d also like to add newspaper clippings that appear after events that will be related to a reputation score. This will be an achievements system.
++ We dont need to slow time if I have the captain steer the mission.
++ Please add an option to upgrade a ferry, meaning replace one with another ferry. And we should have a list somewhere of ferries that are out of service or unassigned to a line.
++ When moving a ferry from one line to another during a boat repair, let me choose which line and which boat to move. With some indication of how it will affect the routes.
++ I want to be able to create circular routes, say a route with three or more terminals can create a complete loop.
++ Please add an indication of how many cars are waiting. So we’ll separate passenger and vehicle traffic. And then we can account for that with certain types of ferries.
++ How did you come up with the designs for each terminal location? They have sort of like little flags.
++ So this is pretty awesome. I love the game, so I want to merge this in with the larger thing so that… Let’s see… Yeah, so I’d like to use… I like the style of the 2D living map view from our first prototype or from the index. A little better than I think the style here for this map. So let’s try that out and then… Uh… Yeah, let’s um… Let’s start there.
++ Let’s create a little heads up display. I like that we’re seeing the lines at the bottom, but I’d also like to see our sort of annual upkeep, sort of what the budget is every month. And yeah, our reputation score when we add that as well. I think that might be best at the bottom of the screen.
++ I’d also like the option to ride along on a given fairy line and that would mean I think applying the cinematic view and sort of hopping down to following that fairy. Is that going to add a big load in terms of like all the assets we need for that kind of view?
++ I’d also sort of like to have some sense of how travelers are taking other routes. So if the ferry is not there, they’re going to have to drive many hours or something to get to where they want to go. And that can be sort of reflected in time saves and kind of efficiency for the whole region when we add a ferry and they get to move much more quickly. Also, for example, with the Vashon Island, it has two terminals. And so I think it’s reasonable to sort of assume that the vehicles can move between those terminals. It might be nice actually to sort of just simply represent a road there. And that can be the challenge in some places where there aren’t roads between certain ferries and so we do have to add a ferry there. Yeah, let me know. I think that could be pretty fun.
++ We also need an option to upgrade terminals so that multiple fairies can dock at once and that would be sort of a huge expenditure and also cause some awkward delays for a bit.
+Index
++ I don’t like how the cinematic view drifts, we only want it to move when a ferry departs and the camera follows the ferry. We also in this view want to choose which ferry we’re following.
++ During loading and even sort of while traveling in 2Dcinematic view, the fairy kind of jitters or stutters around, which seems strange. Is that a performance issue or something we can smooth out?</p>
+
+<h2 id="assistant">Assistant</h2>
+
+<p>The plan is committed and there are five worktrees, one per slice. All 105 existing tests pass on <code>main</code>, so I’m starting the first wave now.</p>
+
+<p>Five subagents are now working in parallel, each on its own branch and worktree, and committing as they finish pieces. Nothing from your feedback has changed on <code>main</code> yet. The only new commit there is the plan, <code>docs/plan.llm.md</code>.</p>
+
+<p><strong>Running now</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Slice</th>
+      <th>Covers</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>film</code></td>
+      <td>Cinematic camera that moves only with a departing ferry, a choice of which ferry to follow, and the 2D jitter</td>
+    </tr>
+    <tr>
+      <td><code>helm</code></td>
+      <td>Power slider with an engines-off mark, overhead ferry outline with thrusters, an easier-to-find 3D/2D switch, and mission stars</td>
+    </tr>
+    <tr>
+      <td><code>network</code></td>
+      <td>Separate foot and vehicle traffic, circular routes, roads and driving times, time saved, and terminal upgrades</td>
+    </tr>
+    <tr>
+      <td><code>reputation</code></td>
+      <td>Newspaper clippings, achievements, pay by stars, ferry upgrades, choosing the boat and line during a repair, and no slow time when the captain steers</td>
+    </tr>
+    <tr>
+      <td><code>region</code></td>
+      <td>Manager map in the style of the index page’s 2D living map, with routes ending at the terminal centres</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>After I merge those</strong>
+- <strong>Panels:</strong> the flickering line card, the bottom display with monthly budget and reputation, the out-of-service ferry list, and the clippings scrapbook.
+- <strong>Map:</strong> loops, roads, vehicle queues and terminal upgrades drawn on the new map.
+- <strong>Ride along:</strong> following a ferry on any line.</p>
+
+<p><strong>Your questions</strong>
+- <strong>Terminal flags:</strong> they are based on the international maritime signal flags. Each terminal gets one from a list ordered so that neighbours look different, so a design says nothing about its town. Waiting riders show the flag of the place they want to reach.
+- <strong>Ride along load:</strong> it shouldn’t add a big download, because the code builds the scenery and the game file already contains the detailed harbour and both renderers. The cost is a few seconds of building when you hop aboard, as with missions now. Only Seattle–Bainbridge has detailed scenery, so other crossings will get simpler generated scenery; I haven’t measured how long that takes to build.
+- <strong>3D/2D switch:</strong> it is there, in the bar at the bottom during a mission (or press V). You missed it, so <code>helm</code> is making it more obvious.</p>
+
+<p>Cars and roads change who rides the ferries, so the game’s economy will need rebalancing. <code>network</code> is doing that against the existing balance tests.</p>
+
+<p>I’ll review and merge each branch as its report comes in, and tell you what caused the jitter once it has been measured.</p>
+
+<p>The <code>reputation</code> report is in, so I’m checking its diff and tests before I merge.</p>
+
+<p>The first slice, <code>reputation</code>, is reviewed and merged to <code>main</code>. Type checks and all 115 tests pass. I haven’t played a mission in the browser with these changes yet.</p>
+
+<p><strong>Now in the game</strong>
+- <strong>Mission pay by stars:</strong> three stars pay the full bonus, two pay 60%, one pays 20% and none pays nothing. The full bonus starts at $6,000 and grows by $200 each month. The star ratings are still rough: a failed mission currently earns one star, and <code>helm</code> is correcting that to zero.
+- <strong>Captain steers:</strong> time carries on at your chosen speed. It still slows after a breakdown, and for 2.5 seconds after a mission you steer yourself.
+- <strong>Newspaper clippings:</strong> five invented local papers report on events and milestones, such as “Monsters of the deep halt ferry!” in The Evening Foghorn. For now they appear only as short pop-up messages.
+- <strong>Reputation:</strong> it starts at 50 out of 100 and moves with events and service quality. It changes rider demand by up to 10% either way.
+- <strong>Achievements:</strong> there are 15 so far. I’ve asked <code>network</code> to add a few for loops, terminal upgrades and hours saved.</p>
+
+<p><strong>Working in the engine, but not fully on screen yet</strong>
+- <strong>Ferry upgrades:</strong> the old ferry’s trade-in value comes off the price. There is no button for this yet.
+- <strong>Choosing a boat during a repair:</strong> the game works out every ferry you could move and the effect on both lines. The message still offers only the best one, and the full list comes with the panels.</p>
+
+<p>The other four slices are still running. <code>region</code> has committed its first piece, the pixel-art Puget Sound, and is now moving the routes and ferries onto it. The panels, map additions and ride along start once those four are merged.</p>
+
+<p><code>film</code> is done. I’m checking its diff and merging it with <code>main</code> in its worktree so the tests run on the combined code.</p>
+
+<p>Both views look right on the combined code. I’ll finish the merge and rebuild <code>dist/</code> on <code>main</code> so there’s something to try.</p>
+
+<p>Both index page fixes are merged to <code>main</code>: the cinematic camera and the 2D jitter. All 119 tests pass, and I looked at the cinematic view in 2D and 3D after merging. You can try them now in <code>dist/index.html</code>.</p>
+
+<p><strong>Cinematic camera</strong>
+- <strong>Movement:</strong> the camera stays still while the ferry is docked, then follows it across and comes to rest with it. The drift and timed cuts are gone.
+- <strong>Choosing a ferry:</strong> a new “Follow” row offers <em>Next to leave</em>, <em>Tacoma</em> and <em>Wenatchee</em>, each showing where it is now. <strong>B</strong> cycles through them.
+- <strong>One cut remains:</strong> <em>Next to leave</em> jumps to the next ferry about five clock minutes before it departs, a few seconds of real time. Pick a named ferry and it never cuts.</p>
+
+<p><strong>What caused the jitter</strong></p>
+
+<p>It was both a drawing bug and a performance issue:
+- <strong>Rounding:</strong> the ferry and the dock were rounded to whole pixels separately, so they slipped against each other. While docked, that happened in 82 of 209 measured frames, and it is now 0.
+- <strong>Slow water:</strong> the ferry’s shadow and reflection were drawn with the water, which takes several frames to update, so they lagged behind the hull. They now move with the ferry.</p>
+
+<p>The foam where the wake meets the hull can still shift slightly.</p>
+
+<p><code>dist/game.html</code> is rebuilt too, with the mission pay and newspaper pop-ups from the last merge.</p>
+
+<p><code>helm</code>, <code>network</code> and <code>region</code> are still running. The panels, map additions and ride along wait for those three.</p>
+
+<h2 id="user-1">User</h2>
+
+<p>Please limit your work to just two CPU cores across yourself and your agents.</p>
+
+<h2 id="assistant-1">Assistant</h2>
+
+<p>I’ll find out what’s running and where it runs, so I can enforce the limit instead of only asking the agents to respect it.</p>
+
+<p>That fits well: the other project is pinned to cores 0–5, so ours can have 6 and 7. I’ll pin everything running in the ferrytron directories, using a small service that also catches new processes.</p>
+
+<p>Our work is now held to two CPU cores, 6 and 7. That covers every command my agents and I run in the ferrytron folders: builds, tests, screenshots and the headless browsers. I checked after switching it on, and all 213 threads running there were on those two cores.</p>
+
+<ul>
+  <li><strong>How it works:</strong> a small background service, <code>ferrytron-pin</code>, checks once a second and moves any new ferrytron process onto those cores. It isn’t part of the repo.</li>
+  <li><strong>Small gaps:</strong> a new command can use another core for up to about a second before it’s caught. The agents’ own chat processes aren’t pinned, but they were each using under 1% of a core.</li>
+  <li><strong>Other work:</strong> the <code>placer-lab</code> jobs were already limited to cores 0–5, so the two no longer compete. I didn’t touch them.</li>
+</ul>
+
+<p>I told the three running agents about the limit: run one heavy job at a time, skip unnecessary runs, and allow longer timeouts. Tests and screenshots will take longer, and I’ll treat any speed measurements taken from here on with caution.</p>
+
+<p><code>helm</code>, <code>network</code> and <code>region</code> are still running. To lift the limit, run <code>systemctl --user stop ferrytron-pin</code>. New processes will then use all cores, but anything already running stays on two until it finishes.</p>
+
+<p><code>helm</code> is finished. It left two gaps: nobody had built the merged code or played a mission through the real game. I’ll review the diff and do both before merging.</p>
+
+<p>The new mission controls are merged to <code>main</code> and ready to try in <code>dist/game.html</code>. All 122 tests passed on this code. I also played a sailboat race through the real game: a two-star finish paid $3,960, the expected 60% of the $6,600 on offer.</p>
+
+<p><strong>New in missions</strong>
+- <strong>Power slider:</strong> the full control panel from the first prototype is back, at the bottom right. “Engines off” is marked on the slider and lights up when the engines are stopped.
+- <strong>Overhead ferry outline:</strong> it shows water jets from the propellers and side thrusters as they work, and which end is leading. The jets follow the ferry’s actual movement calculations.
+- <strong>3D / 2D / Chart:</strong> the switch is now a labelled “View” group at the top right, with its <strong>V</strong> key shown. In 3D, the camera choice and its <strong>C</strong> key sit just below. The old switch had no label and was easy to miss among the other bottom-bar controls.
+- <strong>Stars:</strong> your result now depends on how much room you gave the whales or sailboats. Failing or handing over to the captain earns no stars and no bonus. The result card shows what you earned.</p>
+
+<p>This work also fixed two bugs: the mission could keep running while a new view loaded, and switching views quickly could leave the wrong one showing.</p>
+
+<p>Drive mode on the index page has the same slider and outline. I couldn’t judge how smoothly missions run, because this machine draws them at only 1–2 frames a second. Let me know if anything feels slow on yours.</p>
+
+<p><strong>Still running</strong>
+- <strong><code>network</code>:</strong> vehicles, loops, roads and terminal upgrades are committed. It’s now combining them with the merged work.
+- <strong><code>region</code>:</strong> it’s still putting the routes and ferries onto the pixel-art map.</p>
+
+<p>The panels, map additions and ride along start after those two.</p>
+
+<p><code>network</code> is in, and it’s the riskiest slice, so I’m checking the queueing, trip and economy code myself and running a separate stress test before merging.</p>
+
+<p>The new transport model is merged to <code>main</code>, and <code>dist/game.html</code> is rebuilt. All 135 tests pass. I also ran six random 50-month games to look for lost travellers, overfilled boats or stuck ferries, and found none.</p>
+
+<p><strong>In the game’s engine now</strong>
+- <strong>Foot and vehicle traffic</strong> are counted separately, each with its own space on every ferry. The passenger boat takes no vehicles.
+- <strong>Circular routes</strong> work with three or more terminals. Ferries can circle in both directions.
+- <strong>Roads</strong> link the terminals where they really would, including Vashon–Tahlequah. Friday Harbor has none, so it depends entirely on ferries. People drive when that’s quicker, and the game tracks the hours your ferries save.
+- <strong>Terminals</strong> have a limited number of berths, so ferries queue when one is full. Upgrades add a berth, up to three, and slow loading while they’re being built.
+- <strong>Three new achievements</strong> cover the first loop, the first terminal upgrade and a million hours saved.</p>
+
+<p>You can’t draw loops, see roads or vehicle counts, or buy terminal upgrades on screen yet. That comes with the map additions.</p>
+
+<p><strong>What you may notice</strong>
+- <strong>Your saved game</strong> should carry over. An older-format save loaded correctly in testing.
+- <strong>An emptier start:</strong> nobody waits at a dock until a ferry gives them a reason to. I’ll have the map additions show who is driving instead, so you can see where a line would help.
+- <strong>Money is easier if you play cautiously:</strong> a test player who barely invested ended year five with about $5.3 million, up from $2.1 million. I plan to tune that once everything is in, so rising costs still matter.</p>
+
+<p><strong>Still running</strong>
+- <strong><code>region</code>:</strong> the pixel-art map.
+- <strong><code>desk</code>, just started:</strong> the flickering card, bottom display, fleet lists and upgrades, the choice of ferry during a repair, and the clippings scrapbook.</p>
+
+<p>The map additions and ride along follow once the new map is in.</p>
+
+<p>The pixel-art map is in. Here the look matters as much as the code, so I’m starting with the screenshots.</p>
+
+<p>Your new map is merged to <code>main</code> and ready to try in <code>dist/game.html</code>. All 144 tests pass.</p>
+
+<p><strong>The new map</strong>
+- <strong>Look:</strong> it’s now a pixel-art slab of Puget Sound in the style of the index page’s 2D living map. It has forests, snowy mountains, moving water, clouds and little towns, and Seattle gets towers and the Space Needle. At night the towns light up.
+- <strong>Routes:</strong> every line now ends exactly at the centre of its terminal marker.
+- <strong>Ferries:</strong> they’re small pixel boats in their line’s colour, and the roof fills with yellow as riders board.
+- <strong>Orientation:</strong> the view is now angled like the index page, so Seattle sits at the upper right and north points up and to the left.</p>
+
+<p>On a cold start you’ll see a plain sketch of the coast until the detailed picture is ready, about two seconds in testing. I haven’t measured how smoothly it runs on a real graphics card, so tell me if panning or zooming feels rough.</p>
+
+<p>When zoomed out, ferries can still hide their line’s number sign. That’s on the list for the map additions.</p>
+
+<p><strong>Running now, still on two cores</strong>
+- <strong><code>desk</code>:</strong> the flickering card, bottom display, fleet lists and upgrades, choosing a ferry during a repair, and the scrapbook.
+- <strong><code>traffic-ui</code>, just started:</strong> drawing loops, roads, people and vehicle counts, travel times by road and ferry, and terminal upgrades.
+- <strong><code>ride</code>, just started:</strong> riding along on any line, in 2D or 3D.</p>
+
+<p>I started the last two slightly too early, before their folders were set up. They’re working from the right version, but my late setup overwrote some of their screenshot test files. No game code was affected, and I’ve told both agents to check those files.</p>
+
+<p>Once these three are in, I’ll do a final review of the whole game and tune the money so that rising costs still matter.</p>
+
+<h2 id="user-2">User</h2>
+
+<p>Set a timer subagent to wake you every 30m so you can check in on your subagents and make sure they’re not stuck. Provide a brief summary every time you do so.</p>
+
+<h2 id="assistant-2">Assistant</h2>
+
+<p>The timer is set. It will wake me in 30 minutes; each time I’ll check the agents, give you a short summary and restart it.</p>
+
+<p>First check, 15:41 UTC: all three agents are active, and none looks stuck.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Agent</th>
+      <th>Last activity</th>
+      <th>Progress</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>desk</code></td>
+      <td>2 min ago</td>
+      <td>Four pieces committed: the flickering card fix, the bottom display, fleet groups with upgrades, and choosing which ferry covers a breakdown. It hasn’t committed the clippings and scrapbook yet.</td>
+    </tr>
+    <tr>
+      <td><code>traffic-ui</code></td>
+      <td>1 min ago</td>
+      <td>Most of it is committed: loops, roads, people and vehicle counts, travel times and terminal upgrades. It still has a few uncommitted changes.</td>
+    </tr>
+    <tr>
+      <td><code>ride</code></td>
+      <td>2 min ago</td>
+      <td>Nothing committed in about two hours, but it has 34 changed or new files. This is the one I’ll watch: if there’s still no commit at the next check, I’ll look into why and ask it to save its work in smaller steps.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>None of this is merged or reviewed yet. The two-core limit is still on, so progress is slower than before.</p>
+
+<p>Check at 16:12 UTC: nobody is stuck. All three were active within the last four minutes, and I’ve restarted the timer.</p>
+
+<ul>
+  <li><strong><code>desk</code>, nearly done:</strong> newspaper clippings and the scrapbook are now committed, so every item on its list has a commit. It’s tidying up its code and taking final screenshots.</li>
+  <li><strong><code>traffic-ui</code>, polishing:</strong> no new commit in 69 minutes, but it’s actively adjusting how lines and places look on the map and checking screenshots after each change.</li>
+  <li><strong><code>ride</code>, about to commit:</strong> it still has no commits, which was my worry last time. It has just said everything holds up and that docs, a full check and commits come next, and its test run is going now. It also built a small passenger boat and improved the docks for close-up views. I didn’t interrupt it, but if there’s still no commit next time, I’ll tell it to commit straight away.</li>
+</ul>
+
+<p>The three are sharing two cores, so tests and screenshots are waiting on each other. Nothing new is merged to <code>main</code> yet; I’ll review and merge each one as its report arrives.</p>
+
+<p><code>traffic-ui</code> is in. I’ll look at the results before merging.</p>
+
+<p>The map additions are merged to <code>main</code> and ready in <code>dist/game.html</code>. All 149 tests pass, and I looked over screenshots of the start, planning a loop, a terminal upgrade and a late game.</p>
+
+<p><strong>New on the map</strong>
+- <strong>Circular routes:</strong> drag or tap back to the first terminal to close a loop. The planning panel shows how long each trip will take, such as Seattle to Bainbridge in 1 h 10 instead of 3 h 50 by road.
+- <strong>Roads:</strong> these include the bridges and the Vashon–Tahlequah road, with little cars where people are driving for want of a ferry.
+- <strong>People and cars waiting:</strong> each terminal shows separate counts with small icons.
+- <strong>Why a ferry matters:</strong> terminals without a ferry show how many people are driving around or stranded. This replaces the empty docks I mentioned earlier.
+- <strong>Trip comparison:</strong> select or hover over a terminal to compare each trip by ferry and by road.
+- <strong>Whole region:</strong> a sign at the top left shows hours saved each month, plus how many people are still driving around or stranded.
+- <strong>Terminal upgrades:</strong> a terminal’s panel shows how busy it is and offers another berth. Expanding Bainbridge costs $90,000 and takes three months, with much slower loading meanwhile. You confirm before paying.
+- <strong>Line numbers:</strong> they now sit beside their line, so passing ferries hide them less.</p>
+
+<p><strong>Known rough edges</strong>
+- The terminal panel can still cover neighbouring places. I’ve asked <code>desk</code> to fix that.
+- In narrower windows, the region sign can cover a terminal near the top left. <code>desk</code> is handling that too.</p>
+
+<p><strong>Still running</strong>
+- <strong><code>desk</code>:</strong> its features are committed, and it’s now combining them with these map changes.
+- <strong><code>ride</code>:</strong> it has made its first three commits, including riding along itself, so my worry about it is settled. It’s combining with <code>main</code> as well.</p>
+
+<p>The 30-minute check-in timer is still running.</p>
+
+<p>Both are moving, but one of <code>ride</code>’s jobs has been going for almost 19 minutes, so I’m checking whether it has hung.</p>
+
+<p>My CPU measurement failed because <code>bc</code> isn’t installed, so that zero means nothing. Measuring again properly.</p>
+
+<p>The long <code>ride</code> job is healthy: it’s five 3D rides in a row in software rendering, using 1.7 cores. Meanwhile <code>desk</code> has finished, so I’ll review that now.</p>
+
+<p>Both final slices are done. <code>desk</code> looks right, apart from one cosmetic bug I spotted: the month progress line runs out of the calendar and through the region sign. Now the ride screenshots.</p>
+
+<p>The rides look wonderful. <code>desk</code> is merged to <code>main</code>. The <code>ride</code> conflicts are small, so I’ll resolve them myself and add the Ride along button to the new fleet panel.</p>
+
+<p>This is a real bug: F does nothing, and there’s no error either. I’m tracing it.</p>
+
+<p>No agents are running at the moment, so there’s nothing to check in on. I’ll restart the timer when I launch the next one. Back to the line card: my new width didn’t take effect.</p>
+
+<p>The fix is in the build. I’d opened the screenshots in the same step that was regenerating them, so I was looking at the old ones. Looking again.</p>
+
+<p>The names fit now, so I’m committing the merge and putting everything on <code>main</code>. After that come the final review and the money tuning. This time I’m setting up the folder first.</p>
+
+<p>Everything is on <code>main</code> and both folders are confirmed ready, so I’m starting the last two agents and the timer.</p>
+
+<p>All the features from your feedback are now on <code>main</code> and playable in <code>dist/game.html</code> and <code>dist/index.html</code>. All 156 tests pass. I also walked through the combined game: a fresh start, a late game, the panels, a ride and an event left to the captain.</p>
+
+<p><strong>New since the last update</strong>
+- <strong>Ride along:</strong> pick a ferry in its line’s card or the Fleet panel, or click it on the map. The camera follows it across, into the dock and on to the next stop, in 3D or 2D. Time slows so a crossing takes about a minute, and radio calls still reach you aboard.
+    - <strong>Load:</strong> it adds only about 0.1 MB to the game file. Each scene is built in under a second, and memory stayed flat over five rides.
+    - <strong>Scenery:</strong> Seattle–Bainbridge uses the detailed harbour. Other crossings get generated coastlines, each with a proper ferry dock.
+- <strong>Flickering card fixed:</strong> it was repositioning itself as the map moved. It now stays put while its numbers change.
+- <strong>Bottom display:</strong> shows budget, last month’s fares, upkeep and result, yearly upkeep, reputation and your lines.
+- <strong>Fleet panel:</strong> groups ferries as unassigned, out of service or on a line, with an Upgrade button for each.
+- <strong>Breakdowns:</strong> choose which line and ferry to borrow from, and see the effect on both lines.
+- <strong>Newspaper clippings:</strong> they pop up after events and are kept in a scrapbook with your achievements. Click the reputation gauge to open it.</p>
+
+<p><strong>Known small issues</strong>
+- Several ferries waiting for one berth can briefly overlap during a ride.
+- All car ferries look the same up close; only the passenger boat has its own model.</p>
+
+<p><strong>Running now, on two cores</strong>
+- <strong>Final review:</strong> one agent is hunting for bugs where the pieces meet, and checking every item on your list.
+- <strong>Money tuning:</strong> cautious play currently earns more than investing, which is backwards. Another agent is fixing that while keeping the rising office costs you liked.</p>
+
+<p>I’ve restarted the 30-minute check-ins. Please judge smoothness on your own screen, especially rides and missions, as this machine is too slow to show it.</p>
+
+<p>The tuning works, but it adds a new rule nobody asked for: a state levy on large savings. I’m looking closely at that before it goes in.</p>
+
+<p>It’s clean and clearly explained in the game, so I’ll merge it. I’m adding the levy to the plan document too, and I’ll make sure you know how to remove it.</p>
+
+<p>The money tuning is merged to <code>main</code>, and <code>dist/game.html</code> is rebuilt. All 159 tests pass. Investing now pays better than sitting on your savings.</p>
+
+<p>Here is what scripted test players earned per month at the end of year five, averaged over five games:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Player</th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Barely invests</td>
+      <td>$154,000</td>
+      <td>$145,000</td>
+    </tr>
+    <tr>
+      <td>Invests steadily</td>
+      <td>$119,000</td>
+      <td>$171,000</td>
+    </tr>
+    <tr>
+      <td>Invests eagerly</td>
+      <td>$114,000</td>
+      <td>$182,000</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>What changed</strong>
+- <strong>Fares:</strong> a vehicle now pays six times a foot fare, up from three, and foot fares are 24% lower. Car decks were filling up without earning enough to justify bigger ferries.
+- <strong>The 8-ferry office costs you liked are still there</strong>, but gentler: each ferry beyond eight adds $250 a month to the cost of every ferry, down from $350.
+- <strong>The “Walk straight aboard” achievement</strong> can now actually be earned.</p>
+
+<p>In testing, the first ferry purchase still comes after about 40 seconds.</p>
+
+<p><strong>Your call: keep the state levy?</strong> This is a new rule you didn’t ask for. Each month the state takes 10% of any savings above $1 million, because otherwise a cautious player could pile up money forever. No single purchase costs that much, and the bottom display, the books and the newspapers all show it when it happens.</p>
+
+<p>If your current game has more than $1 million saved, the levy starts at the next month’s end. To keep that money for now, don’t continue that game in the new build until you’ve decided. If you’d rather not have it, I’ll take it out.</p>
+
+<p><strong>Still running:</strong> the final review, which is looking for bugs and checking every item on your list. I’ll fix what it finds, and the 30-minute check-ins continue until then.</p>
+
+<p>Check at 17:47 UTC: the final review is the only agent still working, and it isn’t stuck. I’ve restarted the timer.</p>
+
+<ul>
+  <li><strong>Done so far:</strong> it has read through the code, run the tests, built the game and written its own scripts to stress the engine, including saves from the older version. It has also tried a ride interrupted by a radio call and a mission.</li>
+  <li><strong>Now:</strong> it’s going through your list in the actual game. It has captured the map, line card, fleet panel, ferry upgrade, terminal panel and scrapbook in the last eight minutes, with more to come.</li>
+  <li><strong>Findings:</strong> none reported yet; they’ll arrive together in its final report. It started before the money tuning was merged, so I’ll recheck anything it says about money against the current version.</li>
+</ul>
+
+<p>Everything else is merged and playable. When the report arrives, I’ll fix what it finds and give you a final summary.</p>
+
+<p>The state levy is still your call. I’m leaving it in unless you tell me otherwise.</p>
+
+<p>A valuable review: eight real bugs, two of them at the seams I’d worried about. The achievement (number 6) is already fixed by the money tuning. The other seven are small, so I’m fixing them myself.</p>
+
+<p>I have what I need for most of these. One more look at the ride code before editing.</p>
+
+<p>All fixed, with tests for the two logic bugs. Now confirming the page bugs in the real game by repeating the reviewer’s steps.</p>
+
+<p>Everything checks out. Committing, merging, doing the final build, and then clearing up what I set up along the way.</p>
+
+<p>Everything on your list is built, on <code>main</code> and ready to play in <code>dist/game.html</code> and <code>dist/index.html</code>. All 161 tests pass. All agents have finished, and I’ve stopped the check-in timer and removed the temporary work folders. Nothing is pushed: <code>main</code> is 38 commits ahead of <code>origin</code>.</p>
+
+<p><strong>Final review</strong></p>
+
+<p>It found eight real bugs, all now fixed. The ones you’d have noticed:
+- <strong>Missions hid your speed and distance.</strong> The new reputation dial’s styling was clashing with the control panel.
+- <strong>“New game” could break</strong> if you had reloaded the page during a mission.
+- <strong>Pressing Esc twice on the start screen froze the game.</strong> It now just continues your saved game.
+- <strong>Esc didn’t cancel a line you were dragging.</strong>
+- <strong>Riding a newly bought ferry</strong> that was waiting for a berth could show the wrong dock.</p>
+
+<p>I repeated the first four in the real game to confirm the fixes, and a test covers the fifth.</p>
+
+<p><strong>For you to decide or check</strong>
+1. <strong>Should the state levy stay?</strong> It takes 10% a month of savings above $1 million, so a cautious player can’t pile up money forever. It’s on now, and will apply to your current game if you have more than that. I can remove it if you don’t like it.
+2. <strong>Does it run smoothly for you?</strong> This machine draws only one or two frames a second, so I couldn’t judge that. Rides, missions and zooming the map are the ones to try.</p>
+
+<p><strong>Small things left</strong>
+- During a ride, ferries waiting for the same berth can briefly overlap.
+- All car ferries share one model up close.
+- The Chrome new tab extension hasn’t been rebuilt. To update it, run <code>scripts/capped.sh scripts/build-newtab.sh --stills</code>.</p>
+
+<p>The two-core limit is still on for anything run in the ferrytron folder. To lift it, run <code>systemctl --user stop ferrytron-pin</code>.</p>
+</main></body></html>

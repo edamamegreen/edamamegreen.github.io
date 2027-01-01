@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>Document</title><style>:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }body { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #222; background: whitesmoke; }h1, h2, h3 { line-height: 1.2; margin-top: 2rem; }h1 { margin-top: 0; }code { background: #eee9df; padding: .1em .3em; border-radius: .2em; }li { margin: .35rem 0; }</style></head><body><main><ul>
+  <li>Session: <code>01a2a9f1-b4d5-7541-be39-872d9f562ed6</code></li>
+  <li>Folder: <code>/root/incubator/ferrytron</code></li>
+  <li>Created: 2026-12-25T10:25:19.702Z</li>
+</ul>
+
+<h2 id="user">User</h2>
+
+<h1 id="my-ferrytron-notes">My Ferrytron notes</h1>
+
+<p>The wake behind the boat isn’t modeled correctly. A wake isn’t a curve that moves with the boat, it needs to stay relative to where it was generated.</p>
+
+<p>The 3D version of the ship sees some flickering of the lighting/shadows on the ship as it moves and we don’t want that, reflections and lighting should smoothly transition.</p>
+
+<p>I want to play with a game mechanic of being the manager for the whole system. So there will be a budget, you can add ferry lines. So the map needs to be bigger with destinations. And there should be demand for connecting the destinations that grows over time. In this mode of the game, time is going very fast, so we’re looking at a month a minute or something like that. Similar to Mini Metro’s game dynamic. But I’d also like to be able to get messages about decisions to make beyond adding destinations. Like a ferry breaks down, do you shut the line down or redistribute your other ferries or create a new route? A pod of whales is sighted, do you let the captain pause for 10 mins? When these come up, time should pause for the decision, slow down so you can observe the results, and then resume once the event is over. I’d also like opportunities to drive the ship during events like the whale pod or to navigate through a sailboat race, or a mini game for loading a ship, or resolving something like a collision of a vehicle inside the ferry.</p>
+
+<h2 id="mode">Mode</h2>
+
+<ul>
+  <li>Diorama: I love the diorama view, def keep it. Zoom controls are a little slow to respond. How do I move the camera location in the  diorama? When does it move on its own? Make a todo item to dive into this a little more at some point. Its medium priority.</li>
+  <li>Cinematic: This is awesome. Definitely want to keep as an option. Maybe even keep as a separate build path, one to create the game, and one to create a screensaver. Lemme know if that’s an option. I want to keep them coming from the same source, I think.</li>
+  <li>Living map: This is very nice and might be the best area for developing a game mechanic.</li>
+  <li>Drive: I like this so far, I agree that it needs some work. For now, just leave it and um… I also like the sort of feedback while you’re driving and also the assessment of your docking.</li>
+</ul>
+
+<h2 id="d-or-3d">2D or 3D</h2>
+
+<ul>
+  <li>2D isometric: I like the 2D a lot. But the camera movement is stuttering. What can we do about that?</li>
+  <li>3D voxel: I want to keep 3D as well.</li>
+</ul>
+
+<h2 id="detail">Detail</h2>
+
+<ul>
+  <li>Fine, about 250 blocks per ferry: This looks better. We’ll deal with the performance later. I like your recommmendation.</li>
+</ul>
+
+<h2 id="art-style">Art style</h2>
+
+<ul>
+  <li>Moody Northwest: This is really nice.</li>
+  <li>Theme Park: Don’t care for this one.</li>
+  <li>Retro 256: Don’t care for this one.</li>
+  <li>Soft Voxel: I lprefer moody northwest.</li>
+  <li>Tilt-shift Miniature: This is fun in diorama view as a filter option.</li>
+  <li>Woodblock Print: Not worth keeping</li>
+  <li>Blueprint: Interesting attempt but not worth keeping.</li>
+</ul>
+
+<h2 id="grid">Grid</h2>
+
+<ul>
+  <li>No visible grid: Agreed. Not sure we need tiles, maybe we’ll come back to it later if we develop some kind of building mode.</li>
+</ul>
+
+<h2 id="time-scale">Time scale</h2>
+
+<ul>
+  <li>Ten-minute day: This is working as a default. Importantly, we want to make sure time is a variable we can easily control. Keep the options we have for now.</li>
+  <li>At the dock: linger: This is good for screensaver mode or cinematic.</li>
+</ul>
+
+<h2 id="ideas-to-explore-next">Ideas to explore next</h2>
+
+<ul>
+  <li>★ Sound</li>
+  <li>★ Live boat positions</li>
+  <li>★ Orcas</li>
+  <li>★ Load the boat</li>
+</ul>
+
+<p>Current view: #time=19:00&amp;mode=drive&amp;driveCamera=bridge&amp;quality=low&amp;screensaver=on</p>
+
+<h2 id="assistant">Assistant</h2>
+
+<p>Thanks, these notes are really useful. Some are clear fixes I can start now, and the manager game needs a short design talk first. I’ll look at the wake, flicker, stutter and camera code so the fixes and answers rest on real causes.</p>
+
+<p>I’ve started on the clear fixes. The manager game is a bigger decision, so I have some questions about it below.</p>
+
+<h2 id="in-progress">In progress</h2>
+<ul>
+  <li><strong>Wake:</strong> you’re right. The 3D version draws it attached to the boat and bends it as the boat turns. It’s being replaced with foam that stays where the ship made it, spreads and fades.</li>
+  <li><strong>3D flicker:</strong> shadows and reflections are the main suspects. The agent will measure the flicker first, then fix the cause.</li>
+  <li><strong>2D stutter:</strong> the likely cause is the camera jumping in whole art pixels, about three screen pixels at a time. The aim is to glide between them while keeping the pixels crisp.</li>
+  <li><strong>Options:</strong> Fine is becoming the default. Moody Northwest stays, Tilt-shift becomes a “Miniature” filter for the diorama, and the other five styles are going. They’re saved under the git tag <code>all-styles</code>.</li>
+</ul>
+
+<h2 id="your-questions">Your questions</h2>
+<ul>
+  <li><strong>Moving the diorama camera:</strong> in 3D you currently can’t; dragging only orbits. In 2D, dragging does move it. I’m adding right-drag, Shift-drag and two-finger drag to move it in both, plus faster zoom.</li>
+  <li><strong>When it moves by itself:</strong> it drifts all the time, stops when you touch it, and in 3D starts easing back after about 9 seconds. It will now wait longer and carry on from where you left it. The deeper look is in <code>docs/todo.llm.md</code> as medium priority.</li>
+  <li><strong>Separate game and screensaver:</strong> yes, as two pages built from the same source. A real macOS screensaver would also need a small native wrapper, which I’d do later.</li>
+</ul>
+
+<h2 id="manager-game">Manager game</h2>
+<p>At a month a minute, a real 35-minute crossing would last <strong>0.05 seconds</strong>. So I suggest boats on the map move at a readable, symbolic speed, as in Mini Metro, while money and demand follow the calendar. Events then zoom into the detailed world at close to real time.</p>
+
+<ol>
+  <li><strong>Map:</strong> (A) <strong>a stylised Puget Sound with real places, starting with 3–4 terminals and unlocking more (recommended)</strong>, (B) the full real network from the start, or (C) invented islands.</li>
+  <li><strong>How you lose:</strong> (A) <strong>overcrowded terminals, as in Mini Metro, with money limiting growth (recommended)</strong>, (B) bankruptcy only, or (C) no losing, just a sandbox.</li>
+  <li><strong>Building lines:</strong> (A) <strong>drag between terminals, then assign ferries from a limited fleet (recommended)</strong>, or (B) also set timetables and fares.</li>
+  <li><strong>Driving during events:</strong> (A) <strong>always optional: take the helm for a bonus, or let the captain handle it (recommended)</strong>, or (B) required for some events.</li>
+  <li><strong>First version:</strong> I suggest the map, demand, budget and three events: a breakdown, the whale pod (which you can drive) and a sailboat race (also drivable). Loading the boat and the car deck collision would come next. Would you swap any of these?</li>
+</ol>
+
+<p>If you only answer two, make them <strong>2 and 5</strong>. I won’t start the manager game until I hear from you.</p>
+
+<h2 id="user-1">User</h2>
+
+<p>Don’t newer versions of macOS have some sort of live, dynamic desktop background? I don’t know if this is a video or if we could use this instead. But I’d be curious for that in addition to this screensaver.</p>
+
+<p>Uh, let’s just do a sandbox for number two. We don’t need to worry about all losing condition. Just keep playing. Yeah, for building I definitely want to drag between terminals and choose a ferry from the fleet. The fleet should show a couple different ferries and they of course have different prices and some might be not available to you if you don’t have the budget, so they’ll be grayed out but show their price so you can get a sense of when you’ll have access to them. Yeah, for driving during events, I think the option is do you want to drive and if you don’t then the event should just get handled the way you suppose a captain would do it. It’s not required for any of the events. For now the captain driving should just resolve the event in a positive manner. And if you do the driving and you succeed at the mission then you get sort of a bonus for your budget.</p>
+
+<h2 id="assistant-1">Assistant</h2>
+
+<p>Great, that’s enough to start building. You didn’t mention the map or the first set of events, so I’ll use my suggestions: real Puget Sound places that unlock over time, and a breakdown, whale pod and sailboat race. I’ll write the shared rules now and check the macOS wallpaper options at the same time.</p>
+
+<h2 id="live-macos-desktop-backgrounds">Live macOS desktop backgrounds</h2>
+<p>macOS has two kinds built in, and neither can run our page directly:</p>
+
+<ul>
+  <li><strong>Dynamic wallpaper:</strong> a set of still pictures in one file, which macOS switches between by time of day. This suits us well: the same harbour from dawn to night, matching your real clock, with almost no battery cost. I can render the pictures here, and a free tool called <code>wallpapper</code> packs them into the file on your Mac.</li>
+  <li><strong>Aerial wallpaper:</strong> Apple’s own slow videos, used as both wallpaper and screensaver. As far as I know there’s no official way to add your own. People do it with workarounds, which can break: one project I found exists just to fix custom videos turning black after unlock.</li>
+</ul>
+
+<p><strong>For a truly live desktop</strong>, an app called Plash shows a web page as your wallpaper, so the real scene could run there with moving ferries. It would use the GPU all the time, so I’d make a lighter version for it. For the screensaver, an open-source project called <code>webviewscreensaver</code> does the same job. I haven’t tested any of these tools.</p>
+
+<p><strong>My plan:</strong> make the dynamic wallpaper first, then a “wallpaper” page that follows your real clock with no controls, for Plash and the screensaver. I’ll start once the 3D flicker is fixed, so it isn’t baked into the pictures.</p>
+
+<h2 id="manager-game-now-being-built">Manager game: now being built</h2>
+<ul>
+  <li><strong>Sandbox:</strong> you can’t lose. If upkeep pushes you into debt, a simple rule always lets you recover.</li>
+  <li><strong>Building lines:</strong> drag between terminals, then pick a ferry. Ones you can’t afford are greyed out with the price, how much more you need, and roughly when you’ll have it.</li>
+  <li><strong>Events:</strong> breakdown, whale pod and sailboat race. Time stops while you decide, runs slowly while you watch the result, then resumes.</li>
+  <li><strong>Driving:</strong> always optional. The captain always handles it well, and if you drive and succeed you earn a budget bonus. Failing costs nothing.</li>
+  <li><strong>Map:</strong> 12–16 real places, starting with Seattle, Bainbridge, Bremerton and Vashon.</li>
+</ul>
+
+<p>It will be a separate page, <code>game.html</code>. Three agents are building the rules, the map screens and the driving missions, while three others finish your fixes. The first version of the missions will use a simple top-down view, and I’ll move them into the detailed world after that.</p>
+
+<h2 id="user-2">User</h2>
+
+<p>Actually, now that I’ve thought about it, I don’t think I actually see my desktop that much, so I’m just going to use this as like the new page for my browser, like in Chrome. So whenever I start a new tab or a new page, I’ll see the fairies for a minute.</p>
+
+<h2 id="assistant-2">Assistant</h2>
+
+<p>That’s simpler, and better suited to a web project. I’m dropping the wallpaper plan and building a Chrome new-tab page instead.</p>
+
+<p>I’m building it now as a small Chrome extension. That suits this better than the wallpaper: it needs no extra apps, and it only runs while you’re looking at it. I’ve moved the wallpaper idea to the “later” list.</p>
+
+<p><strong>When you open a new tab or window:</strong>
+- <strong>Picture first:</strong> you’ll see a still of the harbour straight away, then the live scene fades in. The goal is that you can type in the address bar immediately, without lag.
+- <strong>Your time of day:</strong> it starts at your current local time, with that hour’s light and sailings.
+- <strong>Calm pace:</strong> about a quarter of the normal speed, so a crossing takes around a minute.
+- <strong>A different view each time:</strong> the dock, cars loading, the crossing or Eagle Harbor, chosen so that a ferry is moving or loading.
+- <strong>Light on your Mac:</strong> it pauses in hidden tabs and settles to a still picture after a few minutes.</p>
+
+<p>There are no panels, just an optional small clock and a settings button that appears when you move the mouse. Settings will include 2D, 3D or alternating between them, the Miniature filter, and the pace.</p>
+
+<p><strong>To install it when it’s ready:</strong> open <code>chrome://extensions</code>, turn on Developer mode, click “Load unpacked” and choose the folder I’ll give you. Chrome may ask you to confirm that you want to keep the new tab page.</p>
+
+<p>It replaces Google’s new tab page, so you’d lose the shortcuts and search box there. Searching from the address bar still works. I can add a row of your favourite links if you’d miss them.</p>
+
+<p>Seven agents are now working: three on your fixes, three on the manager game and one on this. I’ll finish the 3D flicker and 2D stutter fixes before giving you the new tab page, so it includes them.</p>
+
+<p>The manager engine is done, and its balance looks healthy. I’m applying its contract changes. One of its rules needs a fix: it only offers driving on the Seattle–Bainbridge line, which could make your driving moments rare.</p>
+
+<p>The rules engine for the manager game works, and its 13 tests pass. I haven’t committed it yet, because one small update is still going in.</p>
+
+<p><strong>How it plays, from a simulated player:</strong>
+- <strong>First purchase:</strong> you can afford a second ferry after about 50 seconds.
+- <strong>Growth:</strong> from about 450 riders in the first month to 21,000 a month after five years, with room to save up for bigger ferries.
+- <strong>No dead ends:</strong> even a player who builds one line and does nothing else stays in the black. If you fall deep into debt, the state helps you out.</p>
+
+<p><strong>The fleet:</strong> five types, from a $24,000 passenger boat to a $400,000 Jumbo Mark II. Each line can hold up to four ferries, otherwise buying lots of small boats always wins.</p>
+
+<p><strong>Driving during events:</strong> the detailed 3D and 2D world only covers Seattle–Bainbridge, so that’s the only line where you can take the helm for now. I’m making most whale and sailboat events happen there, so you’ll get to drive regularly. On other lines you can “Stay and watch” for a small tip instead.</p>
+
+<p>The other pieces are still in progress: the map screens, the driving missions, the new tab page and your fixes. When the screens are ready, I’ll join them to the engine and play it through before giving you <code>game.html</code>.</p>
+
+<p>That took longer than the two-minute limit, so I’m checking which step stalled and whether the commit went through.</p>
+
+<p>The manager game engine is committed, and its 15 tests pass. My commit had stalled only because the job queue was full: seven agents share two job slots, and quick checks were waiting behind long screenshot runs. Quick checks now have their own slot, and nothing was lost. Memory is fine, with about 14 GB available.</p>
+
+<p><strong>Changes since my last update:</strong>
+- <strong>More driving:</strong> if you run a direct Seattle–Bainbridge line, about 70% of events now let you take the helm. In simulated games the first came within about 3.5 minutes, and the longest wait after that was about 5 minutes.
+- <strong>A natural start:</strong> Seattle–Bainbridge has the most demand at the beginning, so it’s the obvious first line.
+- <strong>Faster start:</strong> a simulated player can now afford a second ferry after about 36 seconds.</p>
+
+<p>If you never connect Seattle and Bainbridge directly, you won’t get any driving events. The opening hints will steer you towards that line.</p>
+
+<p><strong>Still in progress:</strong>
+- <strong>Your fixes:</strong> the 3D wake and flicker, the 2D stutter, and the simpler options with camera panning.
+- <strong>Manager game:</strong> the map screens, plus the whale and sailboat race missions.
+- <strong>Chrome new tab page.</strong></p>
+
+<p>The VM is busy, with other work, so the screenshot checks are slow. I’ll put the fixes in first, then the new tab page, then <code>game.html</code> once I’ve played it through.</p>
+
+<p>The option changes are ready. The photo lab lost its colour palettes’ names when I removed the styles, so I’m giving it its own list, which keeps all seven palettes there.</p>
+
+<p>The simpler options are ready, and the whole project type-checks again. I’m holding the commit until the renderer fixes land: both renderers still use the old styles in the committed version, so committing only half would leave a broken build in the history.</p>
+
+<p><strong>What’s changed:</strong>
+- <strong>Look:</strong> Moody Northwest everywhere, with Miniature as an on/off filter in the diorama (key <strong>N</strong>). Fine detail is now the default, and the grid control is gone.
+- <strong>Moving the camera:</strong> right-drag, Shift-drag, or two fingers on a touchscreen. A small closable note at the top left explains this.
+- <strong>Zooming:</strong> it now responds to every scroll step right away. On a trackpad, a two-finger scroll zooms and doesn’t pan, because a browser can’t reliably tell a trackpad from a mouse wheel.
+- <strong>Design guide:</strong> settled choices are now short “Decided” entries. The manager game is the main open question, and your four starred ideas are marked “Your pick”.
+- <strong>Linger:</strong> now described as best for the screensaver and cinematic, as you suggested.</p>
+
+<p>The photo lab keeps all seven colour palettes, including the ones you dropped from the scene, because they’re still handy for experimenting with photos.</p>
+
+<p><strong>One thing to check on your Mac:</strong> whether zooming feels right on a trackpad. I could only simulate that here.</p>
+
+<p>I’m waiting on the 3D wake and flicker, the 2D stutter, the manager map screens, the driving missions and the new tab page.</p>
+
+<h2 id="user-3">User</h2>
+
+<p>[Automatic message from Pi Web, not from the user]</p>
+
+<p>Pi Web restarted at 2026-12-25 11:24:21 UTC, which cut off work in this session. Your own turn had already ended.</p>
+
+<p>These subagents were interrupted and will not report back unless they are resumed:
+- 01a2acb7-ef09-7538-9820-a02013a71813: Build whale and sailboat race missions
+- 01a2aa1a-92d4-7541-be39-87572910b279: Fix 3D wake, flicker and camera
+- 01a2acc1-acf7-7538-9820-a02bfdf00db5: Build Chrome new tab extension
+- 01a2acb7-efab-7538-9820-a022a9bf240b: Build manager game map and screens
+- 01a2aa1a-92b4-7541-be39-8754d2c684bb: Fix 2D camera stutter</p>
+
+<p>First check the current state. The last command may have run only in part, and commands that were still running were stopped, background commands included.</p>
+
+<p>Then continue the work that is still needed. To continue a subagent, call the Agent tool with its session id as <code>resume</code>; it keeps its context.</p>
+
+<h2 id="assistant-3">Assistant</h2>
+
+<p>Pi Web restarted at 11:24 and cut off all five agents, but no work was lost. All five are running again from where they stopped.</p>
+
+<p><strong>It doesn’t look like we caused it this time.</strong> The system log shows Pi Web was force-killed, not stopped for running out of memory, and I found no system-wide memory crash like last night’s. It came back running from a new release folder, so an update may be the reason, but I haven’t confirmed that.</p>
+
+<p><strong>State of the project:</strong> the manager game engine is committed, and the unfinished work is intact on disk. The whole project still type-checks.</p>
+
+<p><strong>Being finished now:</strong>
+1. <strong>3D fixes:</strong> the wake that stays on the water, the flicker, and moving the camera.
+2. <strong>2D fixes:</strong> the stuttering camera.
+3. <strong>Manager game:</strong> the map and screens.
+4. <strong>Driving missions:</strong> the whale pod and the sailboat race.
+5. <strong>Chrome new tab page.</strong></p>
+
+<p>The two sets of fixes come first, because the new tab page needs them. Your <code>dist/</code> pages are still last night’s version, so you won’t see any of these changes until I rebuild.</p>
+
+<p>The whale and sailboat race missions are done. I’ll commit them and pass on two problems they exposed in the mission screen.</p>
+
+<p>Both driving missions are finished and committed, and all 11 of their tests pass.</p>
+
+<ul>
+  <li><strong>Whale pod (about two minutes):</strong> you’re heading for Bainbridge when 5–8 orcas cross and rest on your route. Giving them room earns their trust, and crowding them at speed loses it. If you stop the engines and wait, one may come over and look at you.</li>
+  <li><strong>Sailboat race (about 1½ minutes):</strong> you’re heading for Seattle through 12–15 sailboats, some with big colourful sails. A ferry can’t stop or turn quickly, so the skill is waiting for a gap and then going full ahead.</li>
+</ul>
+
+<p><strong>Difficulty:</strong> simulated beginners who followed the on-screen hints won every time, and charging straight through failed every time. Failing costs nothing and ends with a friendly note. No person has played them yet, so tell me if they feel too easy or too slow.</p>
+
+<p>The preview I checked shows the real models on plain water, without the lighting, waves or scenery. The first <code>game.html</code> will use a simple top-down view for missions. Putting the whales and sailboats into the detailed 2D and 3D scenes comes next, once your renderer fixes are in.</p>
+
+<p>Four agents are still working: the 3D fixes, the 2D fixes, the manager screens and the new tab page.</p>
+
+<p>The 2D stutter figures look good. I’ll check them against the raw log and look at the picture myself before relying on them.</p>
+
+<p>The 2D stutter is fixed by our measurements, and the raw logs match the agent’s figures. I haven’t committed it yet: it has to go in together with the 3D fixes, or the committed version wouldn’t build.</p>
+
+<p><strong>What was wrong:</strong> when following a ferry, the camera jumped three screen pixels at a time, and the ferry jumped separately from it. Slow frames made that worse. Now the picture glides one screen pixel at a time and the ferry stays locked to the camera.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>At 120 Hz</th>
+      <th>Unevenness between frames, before → after</th>
+      <th>Late frames, before → after</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Following a ferry</td>
+      <td>9 → 1 pixels</td>
+      <td>22.7% → 0.6%</td>
+    </tr>
+    <tr>
+      <td>Cinematic</td>
+      <td>39 → 1 pixels</td>
+      <td>38.9% → 0.7%</td>
+    </tr>
+    <tr>
+      <td>Driving</td>
+      <td>3 → 1 pixels</td>
+      <td>8.4% → 1.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The unevenness figure covers 99% of frames; a rare bigger jump can still happen. The slow diorama drift was already even, so it changes least: at 60 Hz, 6.1% of its frames were late in the last run, against 3.5% before. These are simulated timings, so <strong>your Mac is the real test</strong>.</p>
+
+<p><strong>Also fixed in 2D:</strong>
+- <strong>Wake:</strong> the 2D wake had a milder version of the fault you spotted. Foam now stays exactly where the boat left it, including when turning, stopping or going astern.
+- <strong>Zoom:</strong> it responds on the next frame and settles in 0.2 seconds.
+- <strong>Your view stays put:</strong> after you move the camera, it waits 75 seconds before drifting again, and carries on from there.</p>
+
+<p>Cars, people and gulls still move in larger steps, so they may look slightly jerky up close.</p>
+
+<p>Three agents are still working: the 3D wake and flicker, the manager screens, and the new tab page. Once the 3D fixes land, I’ll commit both and rebuild <code>dist/</code> so you can try them.</p>
+
+<p>The new tab page is built. I’ll check the extension’s manifest, its files and a couple of its pictures before saying it’s ready.</p>
+
+<p>The Chrome new tab page is built, but <strong>please wait for my final build before installing it</strong>. This one contains half-finished 3D fixes and an unfinished manager game. Nothing from it is committed yet for the same reason.</p>
+
+<p><strong>What you’ll get:</strong>
+- <strong>A picture first:</strong> in tests here, a still of the harbour appeared in under 0.1 seconds. The live scene was ready 2–5 seconds later, on a VM with no GPU.
+- <strong>Your time of day:</strong> the light follows Seattle’s real sunrise and sunset, so it’s dark by 5 pm this week.
+- <strong>Variety:</strong> there are 13 views, and you never get the same one twice in a row. It picks one where a ferry is moving or loading, except from about 2:10 to 4:40 am, when no ferries sail.
+- <strong>Light on your Mac:</strong> the live scene shuts down 15 seconds after you leave the tab, or after 3 minutes without input. In a test that opened 20 tabs in turn, every one released its graphics memory.
+- <strong>Private:</strong> the extension asks for no permissions, and I found no scripts loaded from the web.</p>
+
+<p><strong>Not tested:</strong> I couldn’t install it as a real extension here, so I ran the same files under Chrome’s default extension security rules. On your Mac, check that typing in the address bar feels instant while the scene loads.</p>
+
+<p><strong>What’s left:</strong>
+1. The 3D wake and flicker fixes, which are still being worked on.
+2. The manager game’s map and screens, also in progress.
+3. Then I’ll commit everything, rebuild all the pages, retake the new tab pictures and send you the install steps. Retaking the pictures took 13 minutes last time.</p>
+
+<p>The manager game is playable. I’ll look at it myself, commit it, and send the pacing and balance notes to the agents who own those parts.</p>
+
+<p>The game looks great, and it doesn’t depend on the unfinished 3D work, so I can give it to you now. First I’ll check that the built page starts cleanly from disk.</p>
+
+<p><strong>The first version of the manager game is ready to play.</strong> Open <code>ferrytron/dist/game.html</code> on your Mac. It’s committed, and it starts cleanly from disk.</p>
+
+<p><strong>How to play:</strong>
+- <strong>Build a line:</strong> drag from Seattle to Bainbridge, then pick a ferry. The game hints at this first step.
+- <strong>Read the map:</strong> each terminal has its own signal flag, and the little flags beside it show where the waiting riders want to go.
+- <strong>Buy ferries:</strong> ones you can’t afford are greyed out, with the price, how much more you need and roughly how long that will take.
+- <strong>Answer events:</strong> time stops with a red frame, runs slowly while you watch the result, then resumes.
+- <strong>Take the helm:</strong> whale and sailboat race events on a direct Seattle–Bainbridge line let you drive, for a bonus if you succeed.</p>
+
+<p>A script played it with real mouse, touch and keyboard input up to month 40, with all 16 places open. No person has played it yet.</p>
+
+<p><strong>Rough edges:</strong>
+- <strong>Late game:</strong> docks fill up almost everywhere and money stops mattering much. I’m rebalancing both now.
+- <strong>Whale mission:</strong> the ending drags, so I’m shortening it and making a whale visit more likely.
+- <strong>Missions:</strong> they use a simple top-down view for now. The detailed 2D and 3D versions come later.
+- <strong>Saves:</strong> the game saves in your browser, but the rebalance may mean starting over.</p>
+
+<p><strong>What would help me most:</strong> does dragging lines feel good, are events too frequent or too rare, and did you want to drive when it was offered?</p>
+
+<p>The other pages in <code>dist/</code> are still last night’s version. The 3D wake and flicker fixes are still in progress. When they land, I’ll rebuild everything, including the new tab page.</p>
+
+<p>The whale mission is tighter now, and I’ve committed the change. All 12 mission tests pass.</p>
+
+<ul>
+  <li><strong>Better ending:</strong> a careful player now finishes in roughly 100–125 seconds; the earlier playthrough took 169. If you hesitate, the captain takes over with a friendly note, and running out of time no longer counts against you if the whales still trust you.</li>
+  <li><strong>More whale visits:</strong> you no longer have to stop completely. If you creep along quietly, a whale will usually come and look at you. In simulated runs, every patient player got a visit.</li>
+  <li><strong>Still a challenge:</strong> charging through at full speed failed every time.</li>
+</ul>
+
+<p>I haven’t replayed it inside the game yet, and your <code>dist/game.html</code> still has the longer version. I’ll update that file together with the late-game rebalance, which is being edited right now. That unfinished edit is also why the type check currently shows four errors, all in the rebalance agent’s files.</p>
+
+<p>Two agents are still working: one on the rebalance, one on the 3D wake and flicker.</p>
+
+<p>The last piece of your fix list is in. I’ll look at the result, remove the leftover style settings, and commit both renderers with the new options.</p>
+
+<p>The wake now curves behind a turning ferry and stays on the water, as you described. I’ll remove the unused settings, commit all of this together and rebuild the pages.</p>
+
+<p>All 74 tests outside the manager game pass. I’m committing the fixes now. The new tab page’s pictures are generated files, so I’ll keep them out of git.</p>
+
+<p>All five pages are rebuilt. Next I’ll open your exact view from the notes in the new build, then retake the new tab pictures with the fixed renderers.</p>
+
+<p>The build and all 91 pictures are fresh. I’ll look at your drive view and one of the new pictures before handing over.</p>
+
+<p><strong>Your fixes are in, and the Chrome new tab page is ready to install.</strong> Everything is rebuilt in <code>ferrytron/dist/</code>, so reload any open pages. I also opened the exact drive view from your notes, and it ran without errors.</p>
+
+<h2 id="install-the-new-tab-page">Install the new tab page</h2>
+<ol>
+  <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+  <li>Click <strong>Load unpacked</strong> and choose the <code>ferrytron/dist-newtab</code> folder.</li>
+  <li>Open a new tab, and choose <strong>Keep it</strong> if Chrome asks.</li>
+</ol>
+
+<p>I couldn’t test it as an installed extension here. Check that typing in the address bar stays instant while the scene loads.</p>
+
+<h2 id="your-notes">Your notes</h2>
+<ul>
+  <li><strong>Wake:</strong> foam now stays on the water where the ship made it, then spreads and fades. It curves behind a turning ship, in both 2D and 3D.</li>
+  <li><strong>3D flicker:</strong> the main cause was the ship’s shadows crawling as it moved, and that’s fixed. In the views that flickered most, it dropped by about 70–95%. In your exact view I only measured mild flicker to begin with (0.16% of the ship’s pixels, now 0.07%), so <strong>please check that one yourself</strong>.</li>
+  <li><strong>2D stutter:</strong> the camera now glides one screen pixel at a time.</li>
+  <li><strong>Moving the diorama:</strong> right-drag or Shift-drag. It holds your view for over a minute before drifting on from there.</li>
+  <li><strong>Styles:</strong> Moody Northwest, plus Miniature as a diorama filter (key <strong>N</strong>). Fine detail is the default.</li>
+</ul>
+
+<h2 id="manager-game-1">Manager game</h2>
+<p><code>dist/game.html</code> is playable, but it’s still the first version. I’m still rebalancing the late game, and the shorter whale mission will arrive with that. Ignore the copy linked from the new tab page for now, because it was built partway through the rebalance.</p>
+
+<h2 id="please-check-on-your-mac">Please check on your Mac</h2>
+<ol>
+  <li>Is the flicker gone, especially from the bridge at 19:00?</li>
+  <li>Is 2D smooth when following a ferry?</li>
+  <li>Does zooming feel right on your trackpad or mouse?</li>
+  <li>How fast does 3D run? Press <strong>P</strong>, click the readout and paste it here. The flicker fix makes 3D somewhat heavier, including on Light quality.</li>
+</ol>
+
+<p><strong>Next:</strong> once the rebalance is finished, I’ll put the whales and sailboats into the detailed 2D and 3D scenes, so you can drive those missions there instead of in the simple top-down view.</p>
+
+<h2 id="user-4">User</h2>
+
+<p>[Automatic message from Pi Web, not from the user]</p>
+
+<p>Pi Web restarted at 2026-12-25 12:30:54 UTC, which cut off work in this session. Your own turn had already ended.</p>
+
+<p>These subagents were interrupted and will not report back unless they are resumed:
+- 01a2acb7-efb7-7538-9820-a024888c5e14: Tune late-game balance and events</p>
+
+<p>First check the current state. The last command may have run only in part, and commands that were still running were stopped, background commands included.</p>
+
+<p>Then continue the work that is still needed. To continue a subagent, call the Agent tool with its session id as <code>resume</code>; it keeps its context.</p>
+
+<h2 id="assistant-4">Assistant</h2>
+
+<p>Pi Web restarted again at 12:30. Nothing was lost, and memory wasn’t the cause. Your pages in <code>dist/</code> and the new tab extension were already finished, so you can use them as they are.</p>
+
+<p><strong>Restarted:</strong> the late-game rebalance for the manager game. All 19 of its tests currently pass, so it should be close to done.</p>
+
+<p><strong>Newly started:</strong> drawing the whales, sailboats and buoys in the detailed scenes, with one agent on 3D and one on 2D. The whales will get splashes and breath, and the sailboats will leave wakes that stay on the water. The camera will also pull back a little so you can see the way through.</p>
+
+<p><strong>After that:</strong>
+1. I’ll connect the detailed scenes to the manager game, so choosing to drive opens the real harbour instead of the simple top-down view.
+2. I’ll play both missions through in the game.
+3. Then I’ll rebuild <code>dist/game.html</code> with the rebalance and the shorter whale mission, and update the copy inside the new tab extension.</p>
+
+<p>Until then, <code>dist/game.html</code> is still the first version.</p>
+
+<p>The rebalance works: a player who keeps investing now ends month 60 with about 2 crowded docks out of 16, down from 7–9. I’ll test and commit it, update your copy of the game, and start connecting the detailed scenes.</p>
+
+<p><strong>The rebalanced manager game is ready.</strong> Reload <code>ferrytron/dist/game.html</code>; a game you’ve already started should carry over. It’s committed, and all 31 manager and mission tests pass.</p>
+
+<ul>
+  <li><strong>Crowds respond to you:</strong> in simulated games, a player who kept adding ferries had about 2 crowded docks out of 16 after five years, down from 7–9. A player who stuck to one small ferry per line still had about 10.</li>
+  <li><strong>Bigger ferries pay off:</strong> after your first eight ferries, each extra one raises running costs for the whole fleet. Replacing several small boats with one Jumbo becomes a real choice.</li>
+  <li><strong>Events arrive sooner at high speed:</strong> the first one now comes in month 3 or 4 at any speed. At 4× it used to take until month 10–12.</li>
+  <li><strong>Shorter whale mission:</strong> this version includes the better ending and more frequent whale visits.</li>
+</ul>
+
+<p><strong>Rough edges:</strong>
+- In a large fleet, a cheap boat can add a surprising amount to your monthly costs. The fleet list shows how much, but doesn’t explain why yet. I’m adding that.
+- If you stop investing, money still piles up with nothing to spend it on.</p>
+
+<p><strong>In progress:</strong> three agents are bringing the driving missions into the detailed harbour. Two are drawing the whales and sailboats, in 3D and 2D, and one is connecting those scenes to the game. Until that’s done, missions still open in the simple top-down view.</p>
+
+<p>The copy of the game linked from your new tab page is still the older one. I’ll update it once the detailed missions are in.</p>
+
+<p>The whales and sailboats now appear in the 2D scene. I’ll check the pictures and commit it, along with the shared contract change it depends on.</p>
+
+<p>The whales and sailboats look lovely in the 2D scene, and that part is committed.</p>
+
+<ul>
+  <li><strong>Whale pod:</strong> you see a dark shape under the water before a whale rises, then a ring of foam and a puff of breath. In the picture I checked, one is standing upright near the bow, looking at the ferry.</li>
+  <li><strong>Sailboat race:</strong> coloured sails, small wakes that stay on the water, and bobbing buoys. The green arrows show the way to the dock, so you can judge the gap.</li>
+  <li><strong>Smoother details:</strong> moving cars, people and gulls now glide one screen pixel at a time too, which fixes the jerkiness I mentioned earlier.</li>
+</ul>
+
+<p><strong>Still rough:</strong>
+- The pod starts far away, so it’s hard to see at first. I’ve asked for the opening hint to tell you where to look.
+- There was one sudden jump in the whale mission’s movement during testing, and we haven’t found the cause yet.</p>
+
+<p><strong>You can’t play these in the game yet.</strong> Two agents are still working: one is drawing the same things in 3D, and the other is connecting the detailed scenes to the manager game. Then I’ll play both missions through and update <code>dist/game.html</code> and the new tab page’s copy.</p>
+
+<p>The whales and sailboats now appear in 3D too, and that’s committed. The race looks best from the bridge: you’re steering at the skyline with big coloured sails crossing right in front of you.</p>
+
+<ul>
+  <li><strong>Whales:</strong> they breathe, leave rings of foam on the water, and show as dark shapes before they surface. When one comes to look at you, the camera moves closer.</li>
+  <li><strong>Sailboats:</strong> they lean with the wind and leave thin wakes that stay on the water.</li>
+  <li><strong>Camera:</strong> all three drive views pull back during a mission so you can see the way through.</li>
+</ul>
+
+<p><strong>One concern:</strong> distant whales are tiny. Beyond about 150 metres you mostly notice their splashes. I’ve asked for a check on whether a new player spots them in time; if not, I’ll make them larger.</p>
+
+<p>One agent is still working, on connecting these scenes to the manager game. It will also play both missions through in 2D and 3D with real key presses. Once that passes, I’ll update <code>dist/game.html</code> and the copy linked from your new tab page. Until then, missions in your copy still open in the simple top-down view.</p>
+
+<p>The missions now run in the detailed harbour, and both were played through in 2D and 3D. I’ll commit this, run the full test suite, and rebuild your pages and the new tab copy.</p>
+
+<p><strong>You can now drive the whale and sailboat missions in the detailed harbour.</strong> Reload <code>ferrytron/dist/game.html</code>; your saved game should carry over. The copy linked from the new tab page is updated too. Everything is committed, and all 105 tests pass.</p>
+
+<h2 id="try-a-mission">Try a mission</h2>
+<ol>
+  <li>Build a direct Seattle–Bainbridge line and wait for a whale or sailboat event. The first event comes in month 3 or 4.</li>
+  <li>Choose to drive. The game zooms from the map to your ship.</li>
+  <li>Switch between 3D, 2D and a simple chart at the bottom of the screen. In 3D, also try the Bridge camera: the race at low sun, with sails crossing in front of the skyline, is my favourite.</li>
+</ol>
+
+<p>You get live lights for the way ahead and your distance, plus a star rating at the end, like the docking assessment you liked. “Hand over to the captain” lets you stop driving at any point.</p>
+
+<p>An agent played both missions with real key presses, following only the on-screen hints. It got three stars for the whales and two for the race.</p>
+
+<h2 id="known-problems">Known problems</h2>
+<ul>
+  <li><strong>Distant whales are hard to spot in 3D:</strong> they look like foam until you’re about 100 metres away. The opening hint tells you where to look, but they need a taller spout.</li>
+  <li><strong>2D whale mission:</strong> the picture jumps when the camera changes zoom.</li>
+  <li><strong>Race hints:</strong> they can switch from “full ahead” to “ease off” halfway across, which costs time.</li>
+  <li><strong>Phones:</strong> in 2D the sailboats start off-screen, and 3D is untested.</li>
+</ul>
+
+<p>I’d fix these four next.</p>
+
+<h2 id="what-i-need-from-you">What I need from you</h2>
+<ol>
+  <li><strong>3D speed on your Mac.</strong> This is still the biggest unknown: 3D missions ran at only 2–3 frames a second here, without a GPU. On <code>index.html</code>, press <strong>P</strong>, click the readout and paste it here.</li>
+  <li><strong>Is the flicker gone</strong> from the bridge at 19:00, and is 2D smooth when following a ferry?</li>
+  <li><strong>Does the manager game feel fun?</strong> Tell me whether events come too often or too rarely, and whether you wanted to take the helm.</li>
+  <li><strong>What should come after those fixes?</strong> I suggest the “load the boat” mini-game, because you starred it and it can also become a new event. The car deck collision, sound, or live boat positions are the other options.</li>
+</ol>
+</main></body></html>

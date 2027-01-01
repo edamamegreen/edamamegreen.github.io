@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>Document</title><style>:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }body { max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #222; background: whitesmoke; }h1, h2, h3 { line-height: 1.2; margin-top: 2rem; }h1 { margin-top: 0; }code { background: #eee9df; padding: .1em .3em; border-radius: .2em; }li { margin: .35rem 0; }</style></head><body><main>
+<ul>
+  <li>Session: <code>01a2be79-be79-70b4-bf3a-c89868f79878</code></li>
+  <li>Folder: <code>/root/incubator/ferrytron</code></li>
+  <li>Created: 2026-12-28T21:06:19.385Z</li>
+</ul>
+
+<h2 id="user">User</h2>
+
+<p>So I’ve reviewed the work that you’ve done on the new race and I’ve gathered together some feedback so please take a look at what’s below. It’s possible that I have asked for something that was already there and then I found it later so that’s okay if that’s the case.
+So yeah, please go through this feedback. Most of it has to do with the game portion rather than the sort of screen saver stuff. I would like to try out the updates tomorrow morning, so you have about 10 hours to work, so please use subagents and see how far you can get with these things and keep going. Yeah, I think push some of the things that I kind of mentioned in passing if you have extra time. So like, yeah, sort of expanding the map a little bit further or doing some performance testing if you reach that kind of point.
+The major feedback or focus for the next round of changes is that, when I add sounds, that would be really amazing. So just try that out, see what you can add for it. Maybe we’ll look around for sort of music later. But definitely some sort of sounds would be wonderful, like wind or sort of waves or the engines running a little bit. And then also for the sailboats and the whales situation. The next big thing is, so I do really like the view that we’ve got right now in the game. So this kind of 2D isometric view. I want to be able to switch views in the game, so between a map view where you’re kind of looking down from above like we had before, this view, and then I think what we want to do is eventually connect the cinematic or sort of diorama view that we have, the 3D one with voxels when someone is either, you know, I like what we’re doing where we use that in the mission. And then we want to also allow someone to sort of just do a ride along by like clicking on a ferry. And so that’ll just sort of attach that ferry and be cinematic. And I understand that the big difficulty with that is going to be having the maps actually match up because we’ve got a different, a slightly different map here in the game view that we do from the 3D one that we’re working with. And for every ferry and location, that’s going to be a lot more assets and map space in 3D. So let me know what you think about the performance issues there. I’m going to do it if you think it’s manageable, but if you think it’s going to severely hinder gameplay, then just give me your thoughts about it and we’ll come back to it. Okay, another couple little things. When I see the whales in the sailboats on the sort of main game view right now, they’re kind of like floating in the air rather than in the water. It’s kind of cute, but it definitely feels very odd. I’ve also found that if we’re currently paused because we’re looking at the option for a mission, if I click on the fleet or the menu, those end up behind the mission. So in terms of layering, we want fleet and menu to always sort of be above anything else on the screen. Actually, menu is just fine. It’s the fleet where the issue is. In the speed part of the menu, there’s no reason to have the slow. We just need stop 1x, 2x, and 4x. Also, let’s change stop to pause.
+The scrolling in the game view is jittery and resets itself. I was using the mac touchpad gestures.
+The labels are just a little hard to read because they’re so pixelated, can we give them a slightly higher resolution.</p>
+
+<h2 id="assistant">Assistant</h2>
+
+<p>I’ll start with the current state of the repo.</p>
+
+<p>I know the code well enough. Next I’ll reproduce the reported bugs in a browser before I plan anything.</p>
+
+<p>The fleet panel now covers the radio card, “Slow” is gone, and “Stop” reads “Pause”. I’m committing that, then writing the contracts for the parallel slices.</p>
+
+<p>Four subagents are now working in parallel, each in its own worktree. I’ve committed three of your fixes to <code>main</code>:</p>
+
+<ul>
+  <li><strong>Fleet panel:</strong> it now opens above the mission call. The number keys no longer answer a call while a panel covers it.</li>
+  <li><strong>Speed control:</strong> it now reads Pause, 1×, 2×, 4×. “Slow” is gone.</li>
+  <li><strong>View switch:</strong> Map, Model and Ride buttons sit next to the speed controls. Map only shows a placeholder message until its slice lands.</li>
+</ul>
+
+<p><strong>Ride along already exists.</strong> Press “Ride along” in a line or fleet panel, or use the new Ride button. It builds the 3D surroundings for each crossing from the game map’s own coastlines, one crossing at a time. So the whole Sound never has to be in 3D at once, and I expect it to be manageable. I’m having the cost of the crossings measured before I give you a firm answer.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subagent</th>
+      <th>Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Views</td>
+      <td>Trackpad panning and pinch zoom, then the flat map from above</td>
+    </tr>
+    <tr>
+      <td>Water</td>
+      <td>Whales and sailboats sitting in the water, and sharper labels</td>
+    </tr>
+    <tr>
+      <td>Sound</td>
+      <td>Wind, waves, engines, horn, whales and sailboats, plus a page where you can play each sound</td>
+    </tr>
+    <tr>
+      <td>Ride</td>
+      <td>Click a ferry to open its card, double-click to go aboard, a closer match between the 3D scenes and the map, and the cost measurements</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Scrolling:</strong> two-finger scrolling currently zooms in fixed steps, which probably explains much of the jitter. The views subagent will reproduce it and look for what makes it reset.</li>
+  <li><strong>Sound:</strong> I can’t listen to audio here, so the sounds will be checked by measurement only. They will need your ears tomorrow.</li>
+</ul>
+
+<p>When these come back, I’ll review and merge them. After that I’ll start on expanding the map and testing performance with a large fleet.</p>
+
+<p>Sound is finished. Before I merge it, two things need checking. The agent says my shared rules file was missing, and −38 LUFS on the map may be too quiet to hear on a laptop.</p>
+
+<p>The sound code is sound in structure, with a pure mixing core and a thin audio shell. It is quiet, though, so I’m raising the master level and lifting the map beds, then measuring again.</p>
+
+<p>The levels are better: the map sits at about −31 LUFS and the ride at −24, with peaks still well below clipping. A quick look at the sounds that matter most:</p>
+
+<p><strong>Sound is now merged into <code>main</code>.</strong> The shapes look right on the spectrograms: the horn has a deep, layered tone, the whale blow is a quick burst of noise that fades, and the calls sweep up and down in pitch. No one has actually listened to it yet, though, and looking right isn’t the same as sounding right.</p>
+
+<p>I raised the overall level, because the first version was probably too quiet for laptop speakers. It still doesn’t clip.</p>
+
+<p><strong>What you’ll hear in the game:</strong>
+- <strong>All the time:</strong> wind, waves and water, plus the engine when you ride or steer.
+- <strong>Now and then:</strong> ferry horns, gulls, whales and the sailboat race, along with small interface sounds.
+- <strong>Controls:</strong> there’s a speaker button in the top bar, and <code>S</code> mutes everywhere except in missions, where it steers. The menu has separate volumes for ambience and for effects.</p>
+
+<p><strong>For tomorrow:</strong> the new <code>sounds.html</code> page plays every sound on its own and has sliders. It lists what you change, so you can paste your settings back to me. The radio voice, gulls and whale calls are the most likely to sound fake.</p>
+
+<p><strong>Still running:</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subagent</th>
+      <th>So far</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Views</td>
+      <td>The groundwork for the two camera angles is committed; the scrolling fix and flat map are in progress</td>
+    </tr>
+    <tr>
+      <td>Water</td>
+      <td>Working on the whales and sailboats; nothing committed yet</td>
+    </tr>
+    <tr>
+      <td>Ride</td>
+      <td>Four commits: the 3D scenes now show the map’s surroundings, roads and bridges; ferries stay off land; more of the loading happens in the background</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>I’ll start on expanding the map once Views and Ride are merged, because it touches the same terrain code.</p>
+
+<p>The water slice is finished too. I’m merging it, and also hooking up the two things it left for the map view: foam around the ferries, and whales that leave gradually instead of vanishing.</p>
+
+<p>These rides look superb. Now I’ll resolve the merge conflicts, so that the map view chosen before a ride is also the one you return to.</p>
+
+<p><strong>Everything you asked for is now merged into <code>main</code>, and all 169 tests pass.</strong> I’m using the remaining time on the extras and on finding bugs.</p>
+
+<p><strong>Your 3D question: it’s manageable, and it won’t hinder the rest of the game.</strong>
+- <strong>Why it works:</strong> only one crossing is loaded at a time, built from the game map’s own coastlines. The game doesn’t draw the map while you’re aboard.
+- <strong>Loading:</strong> we measured 90 crossings. Setting up the 3D view used to freeze the page for about 3 seconds; now that takes about 0.03 seconds. The scene itself still loads in the background for a few seconds.
+- <strong>Still unknown:</strong> how smoothly it runs on your Mac. This machine has no graphics card, so I can’t measure that here.</p>
+
+<p><strong>What’s new since my last update:</strong>
+- <strong>Three views:</strong> switch between Map, Model and Ride with the buttons at the top. <code>M</code> flips between the first two, and <code>R</code> goes aboard.
+- <strong>Ferries:</strong> click one to open its card with “Ride along”, or double-click to go straight aboard.
+- <strong>Scrolling:</strong> two fingers now pan and a pinch zooms smoothly. The reset was a bug: after one zoom step, further scrolling zoomed the opposite way. I tested with simulated gestures, not a real trackpad.
+- <strong>Whales and sailboats:</strong> they now sit in the water with foam and wakes, and they fade out when the event ends.
+- <strong>Labels:</strong> the new lettering is finer, with real lowercase.</p>
+
+<p><strong>Known flaws:</strong>
+- In a few narrow straits, mostly near Coupeville and Bremerton, a ferry in the 3D ride can still clip the shore.
+- A few 3D terminals face away from their route.</p>
+
+<p><strong>Running now:</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Subagent</th>
+      <th>Work</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Map</td>
+      <td>Five to eight new places, probably toward the San Juans and Vancouver Island; old saves must still load</td>
+    </tr>
+    <tr>
+      <td>Speed</td>
+      <td>Performance with about 40 ferries, plus a small on-screen readout so you can send me real numbers from your Mac</td>
+    </tr>
+    <tr>
+      <td>Review</td>
+      <td>A clumsy-player run through every combination of views, events and panels, looking for bugs</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The review was worth running: it found eight confirmed bugs, and two of them hurt basic play (Space often doesn’t pause, and a stray click can freeze a ride). I’ll fix these myself while Map and Speed keep going.</p>
+
+<p>Seven of the eight are confirmed fixed or in place. The other two behaviours need a call to arrive mid-play, so I’ll make a save from just before one.</p>
+
+<p>All eight review bugs are fixed. One part I couldn’t see live: no call arrived during my ride test in a narrow window, so there I’m relying on the measured layout, which leaves room. Committing.</p>
+
+<p>The play-through found eight bugs, and all of them are now fixed on <code>main</code>. All 169 tests pass.</p>
+
+<p><strong>The ones you’d have noticed:</strong>
+- <strong>Space didn’t pause after you clicked a button.</strong> It pressed that button again instead.
+- <strong>Clicking “+” while going aboard froze the ride</strong>, because the new-line panel opened out of sight behind it.
+- <strong>A mission call moved your map and left it there.</strong> The map now slides back to where you had it once you answer, unless you move it yourself in the meantime.
+- <strong>The game could forget your choice of Map or Model</strong> after a mission.
+- <strong>In narrow windows, a call covered the ride’s camera buttons.</strong> I moved them clear, but no call came up while I was testing that, so I haven’t seen the two together.</p>
+
+<p>The rest were smaller: an error when you switch views while drawing a line, news items opening a hidden panel during a ride, and the menu’s key list not matching the real keys. <code>F</code> now also closes the fleet panel.</p>
+
+<p><strong>Still running:</strong>
+- <strong>Map:</strong> the new places are in progress, but nothing is committed yet. It’s also fixing the woods on the flat map, which stop at a straight edge when you zoom all the way out.
+- <strong>Speed:</strong> one commit so far, which removes long pauses while the map is drawn. It’s also moving the whales closer to the ferry that reports them.</p>
+
+<p>When both are done, I’ll merge them, play through the result once more and write up what to try in the morning.</p>
+
+<p>The map slice is in. It changed an economy test, so I want to see that change for myself before I merge it, along with the pictures.</p>
+
+<p>The test change is fair: the limits keep the same proportions, now measured against however many docks are open. The bigger map looks wonderful in both views, so I’m merging it.</p>
+
+<p><strong>The bigger map is on <code>main</code></strong>, and all 170 tests pass. There are now 23 places instead of 16.</p>
+
+<ul>
+  <li><strong>New places:</strong> Lopez, Orcas, Bellingham, Olympia, Port Angeles, Sidney and Victoria. They open one at a time between months 40 and 76, so there’s now a late game with a route to Canada.</li>
+  <li><strong>Your saved game:</strong> the older saves we tested all load and carry on. A game that’s already past month 40 gets the new places at least three months apart, not all at once.</li>
+  <li><strong>Flat map:</strong> the woods now thin out gradually when you zoom all the way out.</li>
+</ul>
+
+<p><strong>What that changes:</strong>
+- <strong>Money is a bit tighter:</strong> players who invest heavily earn about 12–19% less around month 60, in simulated games. The “Walk straight aboard” achievement is also harder to get. If the late game feels stingy, tell me and I’ll adjust it.
+- <strong>Crowded when zoomed out:</strong> with all 23 places open, a laptop-sized window shows smaller labels without the waiting counts. Zooming in brings the counts back.</p>
+
+<p><strong>Still running:</strong> only Speed. It’s now combining its work with the bigger map and will take its final measurements there. After that, I’ll do one last play-through of the finished game and write up what to try in the morning.</p>
+
+<p>Speed is in too. I’m merging it, then doing one last full play-through on the finished build.</p>
+
+<p><strong>All the planned work is now merged into <code>main</code>.</strong> All 170 tests pass, and I re-checked several of the earlier fixes on the finished build. One last reviewer is now playing through it, covering missions to the end, long multi-stop rides, a brand-new game and the sound page. I’ll fix what it finds.</p>
+
+<p><strong>Performance with 40 ferries and all 23 places open:</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Measured on this machine</th>
+      <th style="text-align: right">Before</th>
+      <th style="text-align: right">After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Slowest frame while panning the flat map at dusk</td>
+      <td style="text-align: right">81 ms</td>
+      <td style="text-align: right">26 ms</td>
+    </tr>
+    <tr>
+      <td>Opening the page to the end of the first frame</td>
+      <td style="text-align: right">775 ms</td>
+      <td style="text-align: right">370 ms</td>
+    </tr>
+    <tr>
+      <td>Graphics programs recompiled when a ride moves on to its next crossing</td>
+      <td style="text-align: right">26</td>
+      <td style="text-align: right">0</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><strong>Whales and races</strong> now stay close to the ferry that reports them.</li>
+  <li><strong>Not proven yet:</strong> whether it runs at a smooth 60 frames a second on your Mac, because this machine has no graphics card. Press <code>P</code> in the game for a small readout, then click it to copy the numbers and paste them to me. The readings I’d like most are from a ride and from pinching in the Model view.</li>
+  <li><strong>Known rough spots:</strong> a very fast flick on the flat map can briefly show a blurry edge. The Model view also costs about twice as much to draw when you stop between its natural zoom steps.</li>
+</ul>
+
+<p>The current build is already in <code>dist/</code>, so if you’re up early, open <code>dist/game.html</code> and <code>dist/sounds.html</code>.</p>
+
+<p>Missions, long rides, the first lesson and the sound page all hold up. I’ll fix the five remaining faults now.</p>
+
+<p>Switching views mid-pan now holds up: no mismatches in 14 tries. Next, the reviewer’s own hardest cases: 22 lines, and a call on a large network.</p>
+
+<p>The new round is ready to try: open <code>dist/game.html</code>. Everything you asked for is in, plus the bigger map and the performance work. All 170 tests pass, and I fixed all 13 bugs that two test play-throughs found.</p>
+
+<p>I couldn’t check three things here: how it sounds, how a real trackpad feels, and how smoothly it runs on your Mac.</p>
+
+<h2 id="your-feedback">Your feedback</h2>
+<ul>
+  <li><strong>Sound:</strong> there’s wind, waves, engines, horns, gulls, whales and the sailboat race. The speaker button mutes it, and the menu has separate volumes for ambience and effects.</li>
+  <li><strong>Views:</strong> switch between Map, Model and Ride at the top. <code>M</code> flips between the first two.</li>
+  <li><strong>Ride along:</strong> click a ferry and choose “Ride along”, or double-click to go straight aboard.</li>
+  <li><strong>Whales and sailboats:</strong> they sit in the water, close to the ferry that reports them.</li>
+  <li><strong>Scrolling:</strong> two fingers pan and a pinch zooms. The jumping back was a real bug: after one zoom step, it started zooming the opposite way.</li>
+  <li><strong>Labels:</strong> the lettering is finer, with real lowercase.</li>
+  <li><strong>Fleet and speed:</strong> Fleet opens above mission calls, “Slow” is gone, and “Stop” is now “Pause”.</li>
+</ul>
+
+<h2 id="will-3d-rides-slow-the-game-down">Will 3D rides slow the game down?</h2>
+<p>I think they’re manageable. Only one crossing is loaded at a time, built from the game map’s own coastlines, so the two maps match. The exception is Seattle–Bainbridge, which keeps its handmade harbour. Setting up a ride used to freeze the page for about 3 seconds; that’s now a small fraction of a second, with a short load in the background.</p>
+
+<h2 id="extras">Extras</h2>
+<ul>
+  <li><strong>Bigger map:</strong> there are seven new places, including Victoria, Sidney and Olympia. They open from month 40, and the older saves I tested still load.</li>
+  <li><strong>Tighter money:</strong> in simulated games, players who invest heavily earn about 12–19% less around month 60.</li>
+</ul>
+
+<h2 id="what-id-like-from-you">What I’d like from you</h2>
+<ol>
+  <li><strong>Sounds:</strong> open <code>dist/sounds.html</code>, move the sliders and paste me the settings it lists. I trust the radio voice, gulls and whale calls least.</li>
+  <li><strong>Speed:</strong> press <code>P</code> in the game, then click the readout to copy the numbers. A ride and a pinch in Model view are the most useful.</li>
+  <li><strong>Scrolling:</strong> tell me whether panning and pinching feel right.</li>
+</ol>
+
+<h2 id="known-rough-spots">Known rough spots</h2>
+<ul>
+  <li>On a few narrow crossings, the ferry in a 3D ride can clip the shore, and a few terminals face away from their route.</li>
+  <li>With every place open, a laptop-sized window hides the waiting counts until you zoom in.</li>
+  <li>A very fast flick on the flat map can briefly show a blurry edge.</li>
+</ul>
+</main></body></html>

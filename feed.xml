@@ -2,13 +2,26 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://nickivance.com/feed.xml</id>
   <title>Nicki Vance: Writings and Things I've Made</title>
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <link rel="self" href="https://nickivance.com/feed.xml" type="application/atom+xml"/>
   <link rel="alternate" href="https://nickivance.com/" type="text/html"/>
   <author>
     <name>Nicki Vance</name>
     <uri>https://nickivance.com/</uri>
   </author>
+  <entry>
+    <id>https://nickivance.com/ferrytron/#ferrytron-4</id>
+    <title>004 — 2026.12.31</title>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <link rel="alternate" href="https://nickivance.com/ferrytron/#ferrytron-4" type="text/html"/>
+    <content type="html">&lt;p&gt;We’ve got sound! It’s not amazing yet but fun to have another element to play with.&lt;/p&gt;
+
+&lt;p&gt;The game is still a separate file so you can &lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/004_20261231/dist/game.html"&gt;jump into the game here&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=Ld_-Xbax5dg"&gt;Watch devlog video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/004_20261231/dist/index.html"&gt;Play the game&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://d3hgthf09mvo8y.cloudfront.net/ferrytron/004_20261231/build.zip"&gt;Download game (ZIP)&lt;/a&gt;&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <id>https://nickivance.com/ferrytron/#ferrytron-3</id>
     <title>003 — 2026.12.28 — 2D isometric game view</title>
